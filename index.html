@@ -1,0 +1,3783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSC2FM106 — Digital Empowerment through Ethical Standards | St. Thomas College (Autonomous), Thrissur</title>
+  <style>
+    /* =========================================================================
+       CSC2FM106 DESIGN SYSTEM — SELF-CONTAINED RESPONSIVE STYLESHEET
+       Zero external CSS/JS/font dependencies. Clean contrast, accessible focus,
+       mobile-first grid system, and print support.
+       ========================================================================= */
+    :root {
+      --navy: #0f2744;
+      --navy-mid: #183b66;
+      --navy-deep: #091729;
+      --slate: #334155;
+      --muted: #55657d;
+      --bg: #f6f8fb;
+      --alabaster: #fbfcfd;
+      --surface: #ffffff;
+      --surface-subtle: #eef2f7;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
+      --teal: #0f6e68;
+      --teal-soft: #e6f4f3;
+      --teal-bright: #14968d;
+      --indigo: #3730a3;
+      --indigo-soft: #eef2ff;
+      --amber: #92400e;
+      --amber-soft: #fef3c7;
+      --ok: #166534;
+      --ok-soft: #dcfce7;
+      --err: #991b1b;
+      --err-soft: #fee2e2;
+      --r-sm: 8px;
+      --r-md: 14px;
+      --r-lg: 20px;
+      --shadow-xs: 0 1px 2px rgba(15, 39, 68, 0.05);
+      --shadow-sm: 0 4px 14px rgba(15, 39, 68, 0.06);
+      --shadow-md: 0 14px 32px rgba(15, 39, 68, 0.14);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.58;
+      color: var(--navy);
+      background: var(--bg);
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--navy);
+      overflow-x: hidden;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--teal-bright);
+      outline-offset: 2px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding: 0 24px;
+      }
+    }
+
+    /* Top Institutional Bar & Sticky Navigation */
+    .topbar {
+      background: var(--navy-deep);
+      color: #dbe6f3;
+      font-size: 12px;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .topbar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 16px;
+    }
+
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 80;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-code {
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--navy);
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 240px;
+    }
+
+    @media (min-width: 640px) {
+      .brand-sub {
+        max-width: 360px;
+      }
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 3px;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      padding: 6px 9px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--slate);
+      transition: background 0.15s, color 0.15s;
+      white-space: nowrap;
+    }
+
+    .nav-link:hover {
+      background: var(--surface-subtle);
+      color: var(--navy);
+    }
+
+    .nav-link.highlight {
+      background: var(--teal-soft);
+      color: var(--teal);
+      font-weight: 700;
+    }
+
+    .nav-link.highlight:hover {
+      background: #d2ecea;
+    }
+
+    .nav-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .mobile-search-only {
+      display: inline-flex;
+    }
+
+    .drawer {
+      display: none;
+      padding: 8px 0 14px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .drawer.open {
+      display: block;
+    }
+
+    .drawer a {
+      display: block;
+      padding: 9px 12px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--slate);
+    }
+
+    .drawer a:hover {
+      background: var(--surface-subtle);
+      color: var(--navy);
+    }
+
+    @media (min-width: 1120px) {
+      .nav-links {
+        display: flex;
+      }
+      .nav-toggle, .drawer, .mobile-search-only {
+        display: none !important;
+      }
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 55%, var(--navy-mid) 100%);
+      color: #ffffff;
+      padding: 34px 0 40px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (min-width: 980px) {
+      .hero-grid {
+        grid-template-columns: 1.5fr 1fr;
+      }
+    }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .pill-teal {
+      background: var(--teal-soft);
+      color: var(--teal);
+    }
+
+    .pill-indigo {
+      background: var(--indigo-soft);
+      color: var(--indigo);
+    }
+
+    .pill-amber {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .pill-navy {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .pill-hero-teal {
+      background: rgba(20, 150, 141, 0.25);
+      color: #a7f3d0;
+      border: 1px solid rgba(167, 243, 208, 0.35);
+    }
+
+    .pill-hero-amber {
+      background: rgba(245, 158, 11, 0.22);
+      color: #fde68a;
+      border: 1px solid rgba(253, 230, 138, 0.35);
+    }
+
+    .pill-hero-soft {
+      background: rgba(255, 255, 255, 0.12);
+      color: #f1f5f9;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .hero-h1 {
+      margin: 0 0 10px;
+      font-size: 28px;
+      line-height: 1.18;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    @media (min-width: 640px) {
+      .hero-h1 {
+        font-size: 37px;
+      }
+    }
+
+    .hero-p {
+      margin: 0 0 18px;
+      color: #e2e8f0;
+      font-size: 15px;
+      max-width: 740px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      transition: background 0.15s, border-color 0.15s, transform 0.1s;
+      white-space: nowrap;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+
+    .btn-teal {
+      background: var(--teal-bright);
+      color: #ffffff;
+    }
+
+    .btn-teal:hover:not(:disabled) {
+      background: var(--teal);
+    }
+
+    .btn-navy {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .btn-navy:hover:not(:disabled) {
+      background: var(--navy-mid);
+    }
+
+    .btn-ghost-light {
+      background: rgba(255, 255, 255, 0.11);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .btn-ghost-light:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--navy);
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background: var(--surface-subtle);
+    }
+
+    .btn-whatsapp {
+      background: #15803d;
+      color: #ffffff;
+    }
+
+    .btn-whatsapp:hover:not(:disabled) {
+      background: #166534;
+    }
+
+    .spotlight {
+      margin-top: 20px;
+      padding: 16px 18px;
+      border-radius: var(--r-md);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(167, 243, 208, 0.35);
+    }
+
+    .spotlight-label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #99f6e4;
+      margin-bottom: 4px;
+    }
+
+    .spotlight h2 {
+      margin: 0 0 6px;
+      font-size: 17px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .spotlight p {
+      margin: 0 0 12px;
+      font-size: 13px;
+      color: #e2e8f0;
+    }
+
+    .hero-stats {
+      margin-top: 26px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (min-width: 768px) {
+      .hero-stats {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .hero-stat {
+      padding: 13px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .hero-stat-k {
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+
+    .hero-stat-v {
+      font-size: 19px;
+      font-weight: 800;
+      color: #ffffff;
+      margin: 2px 0;
+    }
+
+    .hero-stat-s {
+      font-size: 12px;
+      color: #99f6e4;
+    }
+
+    /* Surface Cards */
+    .card {
+      background: var(--surface);
+      color: var(--navy);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--r-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    @media (min-width: 640px) {
+      .card {
+        padding: 24px;
+      }
+    }
+
+    .card-alabaster {
+      background: var(--alabaster);
+    }
+
+    .stack-md {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Inline SVG Data-URI Portrait Avatar */
+    .instructor-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .avatar-img {
+      border-radius: 16px;
+      object-fit: cover;
+      object-position: 50% 15%;
+      flex-shrink: 0;
+      border: 2px solid rgba(15, 110, 104, 0.35);
+      background: var(--navy);
+      display: block;
+    }
+
+    .kv-list {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 13px;
+    }
+
+    .kv-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .kv-k {
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .kv-v {
+      font-weight: 700;
+      text-align: right;
+    }
+
+    /* Announcements */
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .chip {
+      padding: 6px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--slate);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .chip.active {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+
+    .notice {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--alabaster);
+      border: 1px solid var(--border-soft);
+      font-size: 12.5px;
+      color: var(--slate);
+      margin-bottom: 8px;
+    }
+
+    .notice:last-child {
+      margin-bottom: 0;
+    }
+
+    .notice-head {
+      font-weight: 800;
+      font-size: 12px;
+      margin-bottom: 2px;
+    }
+
+    /* Page Sections */
+    .section {
+      padding: 44px 0;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .section.tinted {
+      background: var(--surface-subtle);
+    }
+
+    .sec-head {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    @media (min-width: 768px) {
+      .sec-head {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+    }
+
+    .sec-title {
+      margin: 5px 0 6px;
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.015em;
+    }
+
+    @media (min-width: 640px) {
+      .sec-title {
+        font-size: 28px;
+      }
+    }
+
+    .sec-desc {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 780px;
+    }
+
+    /* Tables */
+    .table-box {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      background: var(--surface);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border-soft);
+      vertical-align: middle;
+    }
+
+    th {
+      background: var(--alabaster);
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .slot-pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 7px;
+      background: var(--teal);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    /* Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 768px) {
+      .grid-2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .grid-3 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .grid-4 {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    /* Sliders & Accordions */
+    .field-group {
+      margin-bottom: 14px;
+    }
+
+    .field-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--teal);
+      height: 6px;
+    }
+
+    .score-banner {
+      margin-top: 12px;
+      padding: 13px 15px;
+      border-radius: 12px;
+      background: var(--teal-soft);
+      border: 1px solid rgba(15, 110, 104, 0.25);
+    }
+
+    .acc-item {
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      background: var(--alabaster);
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+
+    .acc-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .acc-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      background: var(--surface);
+      border: none;
+      text-align: left;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .acc-trigger:hover {
+      background: var(--alabaster);
+    }
+
+    .acc-panel {
+      padding: 12px 14px;
+      font-size: 13px;
+      color: var(--slate);
+      border-top: 1px solid var(--border-soft);
+      background: var(--alabaster);
+    }
+
+    /* 45-Class Selector & Single-Class Unified Workspace */
+    .selector-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .selector-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .search-box {
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--navy);
+      font-size: 13px;
+      min-width: 190px;
+      flex: 1;
+      max-width: 320px;
+    }
+
+    .hour-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
+      gap: 6px;
+      max-height: 156px;
+      overflow-y: auto;
+      padding: 10px;
+      border-radius: 12px;
+      background: var(--alabaster);
+      border: 1px solid var(--border);
+    }
+
+    .hour-btn {
+      padding: 6px 4px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .hour-btn:hover {
+      border-color: var(--teal);
+      background: var(--teal-soft);
+    }
+
+    .hour-btn.active {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+
+    .class-meta-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .unit-split {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (min-width: 1024px) {
+      .unit-split {
+        grid-template-columns: 1.05fr 1fr;
+      }
+    }
+
+    /* Slide Viewer */
+    .deck-card {
+      background: var(--navy-deep);
+      color: #f8fafc;
+      border-radius: var(--r-lg);
+      padding: 20px;
+      border: 1px solid #1e3554;
+      box-shadow: var(--shadow-sm);
+    }
+
+    @media (min-width: 640px) {
+      .deck-card {
+        padding: 24px;
+      }
+    }
+
+    .slide-stage {
+      margin-top: 14px;
+      border-radius: var(--r-md);
+      background: linear-gradient(150deg, var(--navy) 0%, #071322 100%);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      padding: 20px;
+      min-height: 235px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .slide-h4 {
+      margin: 8px 0 10px;
+      font-size: 19px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .slide-ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: #e2e8f0;
+    }
+
+    .slide-ul li {
+      margin-bottom: 6px;
+    }
+
+    .speaker-note {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 13px;
+      color: #e2e8f0;
+    }
+
+    .slide-controls {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .dots {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      border: none;
+      background: #475569;
+      padding: 0;
+    }
+
+    .dot.active {
+      width: 22px;
+      background: #2dd4bf;
+    }
+
+    /* In-Card NotebookLM & Grounded Study Assistant Panel */
+    .in-card-nlm {
+      margin-top: 20px;
+      padding: 18px;
+      border-radius: var(--r-md);
+      background: var(--alabaster);
+      border: 1px solid var(--border);
+    }
+
+    .prompt-area {
+      width: 100%;
+      min-height: 112px;
+      padding: 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--navy-deep);
+      color: #f1f5f9;
+      font-size: 12.5px;
+      line-height: 1.5;
+      resize: vertical;
+    }
+
+    .nlm-response-box {
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: 11px;
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      font-size: 13px;
+      color: var(--slate);
+    }
+
+    .flashcard-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .flashcard-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .flashcard-btn {
+      text-align: left;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--alabaster);
+      color: var(--navy);
+      font-size: 12.5px;
+    }
+
+    .flashcard-btn.flipped {
+      background: var(--teal-soft);
+      border-color: var(--teal);
+    }
+
+    /* Search Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(9, 23, 41, 0.65);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 36px 16px 24px;
+      overflow-y: auto;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 800px;
+      background: var(--surface);
+      color: var(--navy);
+      border-radius: var(--r-lg);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+      padding: 20px;
+    }
+
+    .search-result-item {
+      padding: 12px 14px;
+      border-radius: 11px;
+      border: 1px solid var(--border-soft);
+      background: var(--alabaster);
+      margin-bottom: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    @media (min-width: 640px) {
+      .search-result-item {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    /* Checklists, Quiz & QR Codes */
+    .meter {
+      width: 100%;
+      height: 9px;
+      background: var(--border-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px 0 14px;
+    }
+
+    .meter-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--teal-bright);
+      transition: width 0.2s ease;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--alabaster);
+      border: 1px solid var(--border-soft);
+      margin-bottom: 8px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .check-row input {
+      margin-top: 2px;
+      accent-color: var(--teal);
+      flex-shrink: 0;
+    }
+
+    .quiz-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 10px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--alabaster);
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .quiz-btn.correct {
+      background: var(--ok-soft);
+      border-color: var(--ok);
+      color: var(--ok);
+    }
+
+    .quiz-btn.wrong {
+      background: var(--err-soft);
+      border-color: var(--err);
+      color: var(--err);
+    }
+
+    .portal-link, .qr-card, .anchor-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 16px;
+    }
+
+    .portal-link {
+      display: block;
+      transition: border-color 0.15s;
+    }
+
+    .portal-link:hover {
+      border-color: var(--teal);
+    }
+
+    .qr-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .qr-frame {
+      width: 78px;
+      height: 78px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      border: 1px solid var(--border-soft);
+      background: #ffffff;
+      padding: 4px;
+    }
+
+    .anchor-box {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .feedback {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--teal);
+      min-height: 18px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .site-footer {
+      background: var(--navy-deep);
+      color: #cbd5e1;
+      padding: 24px 0;
+      font-size: 13px;
+    }
+
+    .footer-row {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    @media (min-width: 768px) {
+      .footer-row {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    @media print {
+      .topbar, .site-nav, .nav-toggle, .drawer, .hour-strip, .selector-top, .slide-controls, .modal-backdrop {
+        display: none !important;
+      }
+      body, .section, .section.tinted, .card, .in-card-nlm {
+        background: #ffffff !important;
+        color: #000000 !important;
+        box-shadow: none !important;
+      }
+      .deck-card, .slide-stage, .prompt-area {
+        background: #f8fafc !important;
+        color: #0f172a !important;
+        border: 1px solid #94a3b8 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Institutional Bar -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span>Department of Computer Science • St. Thomas College (Autonomous), Thrissur-680001, Kerala, India</span>
+      <span>FYUGP MDC • 3 Credits • 45 Contact Hours • Even Semester (Oct 2026 – March 2027)</span>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="site-nav">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="#home" class="brand">
+          <img
+            id="headerAvatarImg"
+            class="avatar-img"
+            width="42"
+            height="42"
+            style="width:42px;height:42px;border-radius:10px;"
+            alt="Dr. Jiju A. Mathew"
+          />
+          <div style="min-width:0;">
+            <div class="brand-code">CSC2FM106</div>
+            <div class="brand-sub">Digital Empowerment through Ethical Standards</div>
+          </div>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary sections">
+          <a href="#home" class="nav-link">Overview</a>
+          <a href="#timetable" class="nav-link highlight">JM MDC Timetable</a>
+          <a href="#syllabus" class="nav-link">Syllabus &amp; CIE</a>
+          <a href="#classes" class="nav-link">45 Classes (H01–H45)</a>
+          <a href="#modules" class="nav-link">Modules &amp; Audit</a>
+          <a href="#seminars" class="nav-link">Seminars &amp; Rubrics</a>
+          <a href="#resources" class="nav-link">NotebookLM, Portals &amp; QR</a>
+          <button id="navSearchBtn" type="button" class="btn btn-navy btn-sm">Search</button>
+        </nav>
+
+        <div style="display:flex;align-items:center;gap:8px;">
+          <button id="mobileSearchBtn" type="button" class="btn btn-navy btn-sm mobile-search-only">Search</button>
+          <button id="drawerBtn" type="button" class="nav-toggle" aria-expanded="false" aria-controls="mobileDrawer">Menu</button>
+        </div>
+      </div>
+
+      <div id="mobileDrawer" class="drawer">
+        <a href="#home" class="drawer-item">Overview &amp; Announcements</a>
+        <a href="#timetable" class="drawer-item">JM MDC Timetable</a>
+        <a href="#syllabus" class="drawer-item">Syllabus, CO1–CO4, CIE &amp; Policies</a>
+        <a href="#classes" class="drawer-item">45 Classes (H01–H45), Notes, Slides &amp; NotebookLM</a>
+        <a href="#modules" class="drawer-item">Modules, Ethics Matrix, Audit &amp; Quiz</a>
+        <a href="#seminars" class="drawer-item">Seminars, Rubric &amp; Topic Bank</a>
+        <a href="#resources" class="drawer-item">NotebookLM Hub, Portals &amp; QR Codes</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Search Modal Across All 45 Classes, 12 Units, Notes, Slides & Syllabus -->
+  <div id="searchModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="searchModalTitle">
+    <div class="modal-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;">
+        <div>
+          <span class="pill pill-teal" style="margin-bottom:4px;">Instant Portal Search • H01–H45 &amp; L01–L12</span>
+          <h2 id="searchModalTitle" style="margin:0;font-size:19px;font-weight:800;color:var(--navy);">
+            Search Classes, Units, Lecture Notes &amp; Slides
+          </h2>
+        </div>
+        <button id="closeSearchModalBtn" type="button" class="btn btn-outline btn-sm">Close</button>
+      </div>
+
+      <div style="display:flex;gap:8px;margin-bottom:12px;">
+        <input
+          id="modalSearchInput"
+          type="search"
+          class="search-box"
+          style="max-width:100%;flex:1;"
+          placeholder="Search keywords like UPI, MFA, DPDP, POUR, L04, H12..."
+          aria-label="Search query"
+        />
+        <button id="runModalSearchBtn" type="button" class="btn btn-teal btn-sm">Search</button>
+      </div>
+
+      <div id="modalSearchStatus" style="font-size:12px;color:var(--muted);margin-bottom:10px;"></div>
+      <div id="modalSearchResults" style="max-height:420px;overflow-y:auto;"></div>
+    </div>
+  </div>
+
+  <main>
+    <!-- 1. COURSE OVERVIEW, INSTRUCTOR & FILTERABLE ANNOUNCEMENTS -->
+    <section id="home" class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="pills">
+              <span class="pill pill-hero-teal">Course Code: CSC2FM106</span>
+              <span class="pill pill-hero-amber">Timetable Code: JM MDC</span>
+              <span class="pill pill-hero-soft">3 Credits • 45 Contact Hours • 25 CIE + 50 ESE = 75 Marks</span>
+            </div>
+
+            <h1 class="hero-h1">Digital Empowerment through Ethical Standards</h1>
+            <p class="hero-p">
+              FYUGP Multi-Disciplinary Course portal featuring all <strong>45 classes (H01–H45)</strong> across Syllabus Units <strong>L01–L12</strong>, unified single-class notes and slide decks with an embedded interactive NotebookLM &amp; Study Assistant panel directly inside the active card, compact <strong>JM MDC</strong> timetable, CO1–CO4 table, 25-mark CIE estimator, course policy accordions, ethics matrix, cyber hygiene self-audit, concept quiz, seminar rubrics, portals, and QR codes. Open to all undergraduate streams with no prior coding prerequisite.
+            </p>
+
+            <div class="actions">
+              <a href="#classes" class="btn btn-teal">Explore 45 Classes (H01–H45)</a>
+              <button id="heroSearchBtn" type="button" class="btn btn-ghost-light">Search Portal</button>
+              <a href="#timetable" class="btn btn-ghost-light">JM MDC Timetable</a>
+              <a href="#syllabus" class="btn btn-ghost-light">Syllabus &amp; CIE</a>
+              <a href="#modules" class="btn btn-ghost-light">Modules &amp; Audit</a>
+              <a href="#seminars" class="btn btn-ghost-light">Seminars &amp; Rubrics</a>
+              <a href="#resources" class="btn btn-ghost-light">NotebookLM, Portals &amp; QR</a>
+            </div>
+
+            <div class="spotlight">
+              <div class="spotlight-label">Active Spotlight • Module 2 (Hours H12–H23 • Units L04–L06)</div>
+              <h2>Cyber Hygiene, Multi-Factor Authentication &amp; Safe Digital Transactions</h2>
+              <p>
+                Open <strong>Hour H12 (Unit L04)</strong> to view unified lecture notes, slide deck, and the in-card NotebookLM &amp; Study Assistant panel, or jump to seminar rubrics.
+              </p>
+              <div class="actions">
+                <button id="jumpH12Btn" type="button" class="btn btn-teal btn-sm">Open H12 (Unit L04)</button>
+                <a href="#seminars" class="btn btn-ghost-light btn-sm">Seminar Rubric</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="stack-md">
+            <!-- Course Coordinator & Instructor Card -->
+            <div class="card">
+              <div class="instructor-row">
+                <img
+                  id="cardAvatarImg"
+                  class="avatar-img"
+                  width="78"
+                  height="78"
+                  style="width:78px;height:78px;border-radius:16px;"
+                  alt="Portrait of Dr. Jiju A. Mathew"
+                />
+                <div>
+                  <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.05em;color:var(--teal);">Course Coordinator &amp; Instructor</div>
+                  <div style="font-size:18px;font-weight:800;color:var(--navy);">Dr. Jiju A. Mathew</div>
+                  <div style="font-size:13px;color:var(--slate);font-weight:600;">Associate Professor &amp; Department Head, Dept. of Computer Science</div>
+                </div>
+              </div>
+
+              <div class="kv-list">
+                <div class="kv-row">
+                  <span class="kv-k">Institution</span>
+                  <span class="kv-v">St. Thomas College (Autonomous), Thrissur-680001</span>
+                </div>
+                <div class="kv-row">
+                  <span class="kv-k">Academic Term</span>
+                  <span class="kv-v">Even Semester (Oct 2026 – March 2027)</span>
+                </div>
+                <div class="kv-row">
+                  <span class="kv-k">Eligibility</span>
+                  <span class="kv-v">All FYUGP Streams (No coding needed)</span>
+                </div>
+                <div class="kv-row">
+                  <span class="kv-k">Evaluation</span>
+                  <span class="kv-v">25 CIE + 50 ESE = 75 Marks</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Filterable Course Announcements -->
+            <div class="card">
+              <div style="font-size:16px;font-weight:800;color:var(--navy);margin-bottom:8px;">Course Announcements</div>
+              <div class="chip-group" role="group" aria-label="Filter announcements">
+                <button type="button" class="chip active" data-ann="ALL">All</button>
+                <button type="button" class="chip" data-ann="NOTES">Notes &amp; Slides</button>
+                <button type="button" class="chip" data-ann="SEMINARS">Seminars</button>
+                <button type="button" class="chip" data-ann="EVALUATION">Evaluation</button>
+              </div>
+              <div>
+                <div class="notice" data-cat="NOTES">
+                  <div class="notice-head" style="color:var(--teal);">[Week 4 • Notes &amp; Slides]</div>
+                  <div>All 45 classes (H01–H45) across Units L01–L12 include unified notes, slides, and an in-card NotebookLM study panel.</div>
+                </div>
+                <div class="notice" data-cat="SEMINARS">
+                  <div class="notice-head" style="color:var(--indigo);">[Week 5 • Seminars]</div>
+                  <div>Submit your 10-minute multidisciplinary seminar title and 3-bullet abstract before Friday.</div>
+                </div>
+                <div class="notice" data-cat="EVALUATION">
+                  <div class="notice-head" style="color:var(--amber);">[Week 7 • Evaluation]</div>
+                  <div>First Internal Assessment (CIE Test 1) covers Modules 1 and 2 (Hours H01–H23 / Units L01–L06).</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <div class="hero-stat-k">Weekly Classes</div>
+            <div class="hero-stat-v">3 Hours / Week</div>
+            <div class="hero-stat-s">Tue, Thu, Fri • Hour 3</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-k">Total Teaching Plan</div>
+            <div class="hero-stat-v">45 Classes (H01–H45)</div>
+            <div class="hero-stat-s">3 Credits • 12 Syllabus Units</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-k">Marks Distribution</div>
+            <div class="hero-stat-v">25 CIE + 50 ESE</div>
+            <div class="hero-stat-s">Total 75 Marks</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-k">Course Outcomes</div>
+            <div class="hero-stat-v">CO1 – CO4</div>
+            <div class="hero-stat-s">Multidisciplinary FYUGP</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. COMPACT JM MDC TIMETABLE -->
+    <section id="timetable" class="section">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <span class="pill pill-teal">Timetable Code: JM MDC • 3 Hours / Week</span>
+            <h2 class="sec-title">JM MDC Timetable</h2>
+            <p class="sec-desc">
+              Even Semester (Oct 2026 – March 2027) schedule for <strong>JM MDC</strong> — three classes per week, all scheduled in <strong>Hour 3</strong>.
+            </p>
+          </div>
+        </div>
+
+        <div class="table-box">
+          <table>
+            <thead>
+              <tr>
+                <th>Day</th>
+                <th>Hour</th>
+                <th>Class / Batch</th>
+                <th>Entry</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Tuesday</strong></td>
+                <td><strong>Hour 3</strong></td>
+                <td>II BSC</td>
+                <td><span class="slot-pill">JM MDC</span></td>
+              </tr>
+              <tr>
+                <td><strong>Thursday</strong></td>
+                <td><strong>Hour 3</strong></td>
+                <td>II BSC</td>
+                <td><span class="slot-pill">JM MDC</span></td>
+              </tr>
+              <tr>
+                <td><strong>Friday</strong></td>
+                <td><strong>Hour 3</strong></td>
+                <td>II BSC / II MINOR</td>
+                <td><span class="slot-pill">JM MDC</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SYLLABUS, CO1–CO4 ALIGNMENT TABLE, 25-MARK CIE ESTIMATOR & COURSE POLICY ACCORDIONS -->
+    <section id="syllabus" class="section tinted">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <span class="pill pill-navy">FYUGP 3-Credit Syllabus • 25 CIE + 50 ESE = 75 Marks</span>
+            <h2 class="sec-title">Syllabus, Course Outcomes (CO1–CO4), CIE Estimator &amp; Policies</h2>
+            <p class="sec-desc">
+              Semester II FYUGP MDC • 3 Credits, 45 Contact Hours (3 Lecture Hours/Week) • Prerequisites: None • Open to all disciplines.
+            </p>
+          </div>
+        </div>
+
+        <!-- CO1–CO4 Alignment Table -->
+        <div class="table-box" style="margin-bottom:22px;">
+          <table>
+            <thead>
+              <tr>
+                <th>CO</th>
+                <th>Course Outcome Statement</th>
+                <th>Cognitive Level</th>
+                <th>Mapped Modules</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>CO1</strong></td>
+                <td>Demonstrate functional digital literacy across collaborative platforms, cloud tools, and citizen e-governance portals.</td>
+                <td><span class="pill pill-teal">Apply (BL3)</span></td>
+                <td><strong>Module 1 &amp; Module 3</strong></td>
+              </tr>
+              <tr>
+                <td><strong>CO2</strong></td>
+                <td>Implement personal cyber hygiene practices including strong authentication, phishing defense, and secure digital payments.</td>
+                <td><span class="pill pill-teal">Apply (BL3)</span></td>
+                <td><strong>Module 2</strong></td>
+              </tr>
+              <tr>
+                <td><strong>CO3</strong></td>
+                <td>Analyze socio-economic, linguistic, and accessibility dimensions of the digital divide and propose inclusive solutions.</td>
+                <td><span class="pill pill-indigo">Analyze (BL4)</span></td>
+                <td><strong>Module 3</strong></td>
+              </tr>
+              <tr>
+                <td><strong>CO4</strong></td>
+                <td>Evaluate online actions using ethical frameworks, Indian cyber laws (IT Act &amp; DPDP principles), intellectual property rights, and fact-checking standards.</td>
+                <td><span class="pill pill-amber">Evaluate (BL5)</span></td>
+                <td><strong>Module 1 &amp; Module 4</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="hero-grid">
+          <!-- 25-Mark CIE Estimator -->
+          <div class="card">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
+              <h3 style="margin:0;font-size:18px;font-weight:800;color:var(--navy);">25-Mark CIE Internal Marks Estimator</h3>
+              <button id="resetCieBtn" type="button" class="btn btn-outline btn-sm">Reset (21/25)</button>
+            </div>
+
+            <div class="field-group">
+              <div class="field-top">
+                <label for="cieTest">Internal Test (Max 10)</label>
+                <span id="cieTestDisp">8 / 10</span>
+              </div>
+              <input id="cieTest" type="range" min="0" max="10" step="0.5" value="8" />
+            </div>
+
+            <div class="field-group">
+              <div class="field-top">
+                <label for="cieSem">Seminar Presentation (Max 10)</label>
+                <span id="cieSemDisp">8 / 10</span>
+              </div>
+              <input id="cieSem" type="range" min="0" max="10" step="0.5" value="8" />
+            </div>
+
+            <div class="field-group">
+              <div class="field-top">
+                <label for="cieAtt">Assignments / Attendance (Max 5)</label>
+                <span id="cieAttDisp">5 / 5</span>
+              </div>
+              <input id="cieAtt" type="range" min="0" max="5" step="0.5" value="5" />
+            </div>
+
+            <div class="score-banner">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <strong style="font-size:15px;">Estimated CIE Total:</strong>
+                <strong id="cieTotalDisp" style="font-size:18px;color:var(--teal);">21 / 25</strong>
+              </div>
+              <div id="cieSummaryLine" style="font-size:12.5px;color:var(--slate);margin-top:4px;"></div>
+            </div>
+          </div>
+
+          <!-- Course Policies Accordions -->
+          <div class="card">
+            <h3 style="margin:0 0 12px;font-size:18px;font-weight:800;color:var(--navy);">Course Policies</h3>
+
+            <div class="acc-item">
+              <button type="button" class="acc-trigger" aria-expanded="true" data-acc="acc1">
+                <span>Academic Integrity, Citations &amp; Responsible AI Use</span>
+                <span class="acc-sign">−</span>
+              </button>
+              <div id="acc1" class="acc-panel">
+                All seminar slides and written assignments must cite original sources properly. You may use AI tools (such as NotebookLM or Gemini) to brainstorm and test understanding, provided you verify facts independently and write your own analysis without verbatim copying.
+              </div>
+            </div>
+
+            <div class="acc-item">
+              <button type="button" class="acc-trigger" aria-expanded="false" data-acc="acc2">
+                <span>Attendance &amp; Seminar Participation</span>
+                <span class="acc-sign">+</span>
+              </button>
+              <div id="acc2" class="acc-panel hidden">
+                Minimum <strong>75% attendance</strong> is required as per FYUGP university regulations. Seminar dates are assigned module-wise; peer Q&amp;A participation forms part of internal engagement.
+              </div>
+            </div>
+
+            <div class="acc-item">
+              <button type="button" class="acc-trigger" aria-expanded="false" data-acc="acc3">
+                <span>Assessment Structure (25 CIE + 50 ESE = 75 Marks)</span>
+                <span class="acc-sign">+</span>
+              </button>
+              <div id="acc3" class="acc-panel hidden">
+                Continuous Internal Evaluation (25 marks) comprises Internal Test (10), Seminar Presentation (10), and Assignments/Attendance (5), paired with a 50-mark End-Semester Examination.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ALL 45 CLASSES (H01–H45) — UNIFIED SINGLE-CLASS CARD + IN-CARD NOTEBOOKLM PANEL -->
+    <section id="classes" class="section">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <span class="pill pill-teal">All 45 Classes (H01–H45) • Modules 1–4 • Units L01–L12</span>
+            <h2 class="sec-title">45-Hour Class Explorer, Lecture Notes, Slides &amp; In-Card NotebookLM</h2>
+            <p class="sec-desc">
+              Module 1: <strong>11h (H01–H11, L01–L03)</strong> • Module 2: <strong>12h (H12–H23, L04–L06)</strong> • Module 3: <strong>11h (H24–H34, L07–L09)</strong> • Module 4: <strong>11h (H35–H45, L10–L12)</strong>. Selecting any class updates its lecture notes, interactive slide deck, and interactive NotebookLM &amp; Study Assistant panel in one place.
+            </p>
+          </div>
+          <div class="actions">
+            <button id="prevClassBtn" type="button" class="btn btn-outline btn-sm">Previous Class</button>
+            <button id="nextClassBtn" type="button" class="btn btn-navy btn-sm">Next Class</button>
+            <button id="cardSearchBtn" type="button" class="btn btn-outline btn-sm">Search</button>
+            <button id="copyClassNotesBtn" type="button" class="btn btn-outline btn-sm">Copy Notes</button>
+            <button id="downloadClassNotesBtn" type="button" class="btn btn-teal btn-sm">Download .txt</button>
+          </div>
+        </div>
+
+        <!-- Filter by Module, Syllabus Unit (L01–L12), Search Input + Button & H01–H45 Selector -->
+        <div class="card card-alabaster selector-bar">
+          <div class="selector-top">
+            <div class="chip-group" style="margin-bottom:0;" role="group" aria-label="Filter by module">
+              <button type="button" class="chip active" data-modfilter="ALL">All (45 Hrs)</button>
+              <button type="button" class="chip" data-modfilter="1">Mod 1: H01–H11 (11h)</button>
+              <button type="button" class="chip" data-modfilter="2">Mod 2: H12–H23 (12h)</button>
+              <button type="button" class="chip" data-modfilter="3">Mod 3: H24–H34 (11h)</button>
+              <button type="button" class="chip" data-modfilter="4">Mod 4: H35–H45 (11h)</button>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;flex:1;justify-content:flex-end;">
+              <select id="unitFilterSelect" class="search-box" style="max-width:250px;min-width:190px;" aria-label="Filter by syllabus unit">
+                <option value="ALL">All Units (L01–L12)</option>
+                <option value="L01">L01: Digital Empowerment &amp; Literacy (H01–H04)</option>
+                <option value="L02">L02: Traditional vs. Digital Ethics (H05–H08)</option>
+                <option value="L03">L03: Algorithms &amp; Digital Wellbeing (H09–H11)</option>
+                <option value="L04">L04: Phishing, Social Eng. &amp; Malware (H12–H15)</option>
+                <option value="L05">L05: Passwords, MFA &amp; Encryption (H16–H19)</option>
+                <option value="L06">L06: UPI Safety &amp; Incident Response (H20–H23)</option>
+                <option value="L07">L07: Digital Divide &amp; Equity (H24–H27)</option>
+                <option value="L08">L08: DPI &amp; E-Governance (H28–H31)</option>
+                <option value="L09">L09: Web Accessibility &amp; Assistive Tech (H32–H34)</option>
+                <option value="L10">L10: IT Act, 2000 &amp; Data Protection (H35–H38)</option>
+                <option value="L11">L11: IPR, Plagiarism &amp; Creative Commons (H39–H42)</option>
+                <option value="L12">L12: Misinformation, Cyberbullying &amp; Citizenship (H43–H45)</option>
+              </select>
+
+              <input id="classSearchInput" type="search" class="search-box" placeholder="Search H01–H45, unit, or topic..." aria-label="Search classes" />
+              <button id="inlineSearchBtn" type="button" class="btn btn-navy btn-sm">Search</button>
+            </div>
+          </div>
+
+          <div id="hourStrip" class="hour-strip" role="listbox" aria-label="Select class hour H01 to H45"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);">
+            <span id="filterMatchCount">Showing 45 of 45 classes</span>
+            <span id="classActionFeedback" class="feedback"></span>
+          </div>
+        </div>
+
+        <!-- UNIFIED SINGLE-CLASS CARD: Metadata + Full Lecture Notes + Slide Deck + In-Card NotebookLM Panel -->
+        <div id="singleClassWorkspace" class="card">
+          <div class="class-meta-banner">
+            <div>
+              <div class="pills" style="margin-bottom:6px;">
+                <span id="metaHourPill" class="pill pill-teal">Class H01 (Hour 1 / 45)</span>
+                <span id="metaModulePill" class="pill pill-indigo">Module 1 (11h)</span>
+                <span id="metaUnitPill" class="pill pill-amber">Unit L01</span>
+                <span id="metaCoPill" class="pill pill-teal">CO1</span>
+              </div>
+              <h3 id="classSessionTitle" style="margin:0;font-size:21px;font-weight:800;color:var(--navy);"></h3>
+              <div id="classSessionFocus" style="font-size:13px;color:var(--muted);margin-top:3px;"></div>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <button id="workspaceSearchBtn" type="button" class="btn btn-outline btn-sm">Search All Units</button>
+              <div style="text-align:right;font-size:12.5px;color:var(--slate);">
+                <div><strong>Timetable:</strong> JM MDC (Tue, Thu, Fri • Hr 3)</div>
+                <div><strong>Instructor:</strong> Dr. Jiju A. Mathew</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="unit-split">
+            <!-- Complete Lecture Notes & Takeaways -->
+            <div>
+              <div style="font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:var(--teal);margin-bottom:8px;">
+                Complete Lecture Notes for This Class
+              </div>
+              <div id="classNotesBody" style="font-size:14px;color:var(--navy);"></div>
+
+              <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border-soft);">
+                <div style="font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:var(--amber);margin-bottom:6px;">
+                  Key Takeaways &amp; Classroom Discussion Prompts
+                </div>
+                <ul id="classTakeawaysList" style="margin:0;padding-left:18px;font-size:13.5px;color:var(--slate);"></ul>
+              </div>
+            </div>
+
+            <!-- Interactive Multi-Slide PPT Deck -->
+            <div class="deck-card">
+              <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;">
+                <div>
+                  <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.05em;color:#99f6e4;">
+                    Interactive Slide Presentation
+                  </div>
+                  <div id="deckTitleText" style="font-size:14.5px;font-weight:800;color:#ffffff;margin-top:2px;"></div>
+                </div>
+                <span id="slideNumBadge" class="pill pill-hero-soft">Slide 1 / 4</span>
+              </div>
+
+              <div class="slide-stage">
+                <div>
+                  <span id="slideTagPill" class="pill pill-hero-teal">H01 • Slide 1 / 4</span>
+                  <h4 id="slideTitleH4" class="slide-h4"></h4>
+                  <ul id="slideBulletsUl" class="slide-ul"></ul>
+                </div>
+                <div style="font-size:11px;color:#94a3b8;margin-top:14px;padding-top:8px;border-top:1px solid rgba(255,255,255,0.12);">
+                  CSC2FM106 • St. Thomas College (Autonomous), Thrissur • Dr. Jiju A. Mathew
+                </div>
+              </div>
+
+              <div class="speaker-note">
+                <div style="font-size:11px;font-weight:800;text-transform:uppercase;color:#fde68a;margin-bottom:4px;">
+                  Speaker Notes &amp; Active Learning Cue
+                </div>
+                <div id="slideSpeakerDiv"></div>
+              </div>
+
+              <div class="slide-controls">
+                <button id="prevSlideBtn" type="button" class="btn btn-ghost-light btn-sm">Previous Slide</button>
+                <div id="slideDotsDiv" class="dots"></div>
+                <button id="nextSlideBtn" type="button" class="btn btn-teal btn-sm">Next Slide</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- IN-CARD NOTEBOOKLM & STUDY ASSISTANT INTERACTION PANEL -->
+          <div id="embeddedNotebookPanel" class="in-card-nlm" aria-label="NotebookLM and Study Assistant inside active class card">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;">
+              <div>
+                <span class="pill pill-indigo" style="margin-bottom:4px;">In-Card NotebookLM &amp; Study Assistant</span>
+                <h4 id="nlmContextHeading" style="margin:0;font-size:16.5px;font-weight:800;color:var(--navy);">
+                  NotebookLM Prompt &amp; Study Assistant — H01 (Unit L01)
+                </h4>
+              </div>
+              <div class="actions">
+                <button id="generateStudyResponseBtn" type="button" class="btn btn-teal btn-sm">Generate Study Response</button>
+                <button id="copyNlmPromptBtn" type="button" class="btn btn-navy btn-sm">Copy Prompt</button>
+                <a href="https://notebooklm.google.com/" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Open NotebookLM</a>
+                <button id="shareNlmWhatsappBtn" type="button" class="btn btn-whatsapp btn-sm">WhatsApp</button>
+              </div>
+            </div>
+
+            <!-- Preset Prompt Buttons -->
+            <div class="chip-group" role="group" aria-label="NotebookLM prompt presets">
+              <button type="button" class="chip active" data-preset="SIMPLE">Simple Non-CS Explanation</button>
+              <button type="button" class="chip" data-preset="CASE">Indian Real-World Case</button>
+              <button type="button" class="chip" data-preset="FLASHCARDS">Flashcards (Tap to Flip)</button>
+              <button type="button" class="chip" data-preset="QUIZ">3 Self-Test Questions</button>
+            </div>
+
+            <!-- Custom Question Input -->
+            <div class="field-group" style="margin-bottom:10px;">
+              <label for="customDoubtInput" style="display:block;font-size:12.5px;font-weight:700;color:var(--slate);margin-bottom:4px;">
+                Ask a Custom Question Grounded in This Unit / Class:
+              </label>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <input
+                  id="customDoubtInput"
+                  type="text"
+                  class="search-box"
+                  style="max-width:100%;flex:1;"
+                  placeholder="Type a concept question, exam doubt, or seminar angle for this unit..."
+                />
+                <button id="askCustomDoubtBtn" type="button" class="btn btn-outline btn-sm">Ask Question</button>
+              </div>
+            </div>
+
+            <textarea id="nlmPromptTextarea" class="prompt-area" aria-label="Generated NotebookLM prompt"></textarea>
+
+            <!-- Grounded Study Response, Flashcards & Self-Test Output -->
+            <div id="nlmGroundedOutput" class="nlm-response-box" aria-live="polite"></div>
+
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">
+              <span style="font-size:12px;color:var(--muted);">Paste the prompt into NotebookLM alongside course notes or use the interactive study response above.</span>
+              <span id="nlmFeedback" class="feedback"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. MODULES, TRADITIONAL VS. DIGITAL ETHICS MATRIX, CYBER HYGIENE AUDIT & QUIZ -->
+    <section id="modules" class="section tinted">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <span class="pill pill-navy">4 Modules • Ethics Matrix • Cyber Hygiene Audit • Quiz</span>
+            <h2 class="sec-title">Modules, Ethics Matrix, Cyber Hygiene Self-Audit &amp; Quiz</h2>
+            <p class="sec-desc">Track module revision, compare offline vs. digital ethics, complete your security self-audit, and check your understanding.</p>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:22px;">
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+              <span class="pill pill-teal">Module 1 • 11 Hours (H01–H11 • L01–L03)</span>
+              <label style="font-size:12px;font-weight:700;cursor:pointer;">
+                <input type="checkbox" class="mod-revised" /> Mark Revised
+              </label>
+            </div>
+            <h3 style="margin:0 0 6px;font-size:17px;font-weight:800;color:var(--navy);">Digital Empowerment &amp; Ethical Standards</h3>
+            <p style="margin:0 0 10px;font-size:13px;color:var(--muted);">
+              Access, literacy, moral agency, offline vs. digital ethics, attention economy, dark patterns, and digital wellbeing.
+            </p>
+            <button type="button" class="btn btn-outline btn-sm jump-hour-btn" data-hour="1">Open H01 (L01)</button>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+              <span class="pill pill-teal">Module 2 • 12 Hours (H12–H23 • L04–L06)</span>
+              <label style="font-size:12px;font-weight:700;cursor:pointer;">
+                <input type="checkbox" class="mod-revised" /> Mark Revised
+              </label>
+            </div>
+            <h3 style="margin:0 0 6px;font-size:17px;font-weight:800;color:var(--navy);">Cybersecurity Frameworks &amp; Personal Data Safety</h3>
+            <p style="margin:0 0 10px;font-size:13px;color:var(--muted);">
+              Phishing, social engineering, malware, passphrases, MFA, encryption basics, UPI hygiene, and 1930 incident response.
+            </p>
+            <button type="button" class="btn btn-outline btn-sm jump-hour-btn" data-hour="12">Open H12 (L04)</button>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+              <span class="pill pill-indigo">Module 3 • 11 Hours (H24–H34 • L07–L09)</span>
+              <label style="font-size:12px;font-weight:700;cursor:pointer;">
+                <input type="checkbox" class="mod-revised" /> Mark Revised
+              </label>
+            </div>
+            <h3 style="margin:0 0 6px;font-size:17px;font-weight:800;color:var(--navy);">Digital Divide, Inclusion &amp; Social Impact</h3>
+            <p style="margin:0 0 10px;font-size:13px;color:var(--muted);">
+              Socio-economic and linguistic divides, Digital Public Infrastructure (DigiLocker, UMANG, UPI), and WCAG POUR accessibility.
+            </p>
+            <button type="button" class="btn btn-outline btn-sm jump-hour-btn" data-hour="24">Open H24 (L07)</button>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+              <span class="pill pill-amber">Module 4 • 11 Hours (H35–H45 • L10–L12)</span>
+              <label style="font-size:12px;font-weight:700;cursor:pointer;">
+                <input type="checkbox" class="mod-revised" /> Mark Revised
+              </label>
+            </div>
+            <h3 style="margin:0 0 6px;font-size:17px;font-weight:800;color:var(--navy);">Indian Cyber Laws, IP &amp; Responsible Citizenship</h3>
+            <p style="margin:0 0 10px;font-size:13px;color:var(--muted);">
+              IT Act, 2000 provisions, DPDP data protection principles, IPR, plagiarism, Creative Commons, and fact-checking.
+            </p>
+            <button type="button" class="btn btn-outline btn-sm jump-hour-btn" data-hour="35">Open H35 (L10)</button>
+          </div>
+        </div>
+
+        <!-- Traditional Ethics vs. Digital Ethics Matrix -->
+        <div class="card" style="margin-bottom:22px;">
+          <h3 style="margin:0 0 12px;font-size:18px;font-weight:800;color:var(--navy);">Traditional Ethics vs. Digital Ethics Matrix</h3>
+          <div class="table-box">
+            <table>
+              <thead>
+                <tr>
+                  <th>Dimension</th>
+                  <th>Traditional Offline Ethics</th>
+                  <th>Digital Space Ethics</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Speed</strong></td>
+                  <td>Gradual, physical, localized interaction</td>
+                  <td>Instantaneous transmission and viral amplification</td>
+                </tr>
+                <tr>
+                  <td><strong>Anonymity</strong></td>
+                  <td>Usually face-to-face and directly identifiable</td>
+                  <td>High potential for pseudonymity and masked accounts</td>
+                </tr>
+                <tr>
+                  <td><strong>Permanence</strong></td>
+                  <td>Spoken words fade; physical records can be discarded</td>
+                  <td>Persistent digital footprints, caches, and screenshots</td>
+                </tr>
+                <tr>
+                  <td><strong>Reach</strong></td>
+                  <td>Bounded by local community or institution</td>
+                  <td>Borderless, global, and searchable across time</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="hero-grid">
+          <!-- Cyber Hygiene Self-Audit Checklist -->
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <h3 style="margin:0;font-size:18px;font-weight:800;color:var(--navy);">Cyber Hygiene Self-Audit Checklist</h3>
+              <span id="hygieneLabel" style="font-size:12.5px;font-weight:800;color:var(--teal);">0 / 5 Completed</span>
+            </div>
+            <div class="meter">
+              <div id="hygieneFill" class="meter-fill"></div>
+            </div>
+            <label class="check-row">
+              <input type="checkbox" class="hygiene-cb" />
+              <span>Enable authenticator app or hardware Multi-Factor Authentication (MFA) on primary email and banking accounts.</span>
+            </label>
+            <label class="check-row">
+              <input type="checkbox" class="hygiene-cb" />
+              <span>Replace reused passwords with unique 12+ character passphrases stored in a password manager.</span>
+            </label>
+            <label class="check-row">
+              <input type="checkbox" class="hygiene-cb" />
+              <span>Review mobile app permissions (camera, microphone, contacts, location) and revoke unneeded access.</span>
+            </label>
+            <label class="check-row">
+              <input type="checkbox" class="hygiene-cb" />
+              <span>Verify URLs and UPI payment requests before entering PINs or OTPs (PIN is for sending money only).</span>
+            </label>
+            <label class="check-row">
+              <input type="checkbox" class="hygiene-cb" />
+              <span>Keep OS, browser, and security updates current with automatic backups enabled.</span>
+            </label>
+          </div>
+
+          <!-- Concept Self-Check Quiz -->
+          <div class="card">
+            <h3 style="margin:0 0 8px;font-size:18px;font-weight:800;color:var(--navy);">Concept Self-Check Quiz</h3>
+            <p style="margin:0 0 12px;font-size:13.5px;font-weight:600;">
+              A student includes a graphic labeled <strong>CC BY-NC 4.0</strong> in a non-commercial class seminar. What is required?
+            </p>
+            <button type="button" class="quiz-btn" data-q="A">A) Pay a commercial licensing fee before displaying the graphic</button>
+            <button type="button" class="quiz-btn" data-q="B">B) Credit the creator with title, author/source, and license link</button>
+            <button type="button" class="quiz-btn" data-q="C">C) Omit attribution because classroom use is informal</button>
+            <div id="quizFeedback" style="padding:10px 12px;border-radius:10px;background:var(--alabaster);font-size:12.5px;color:var(--muted);">
+              Select an answer option to check your understanding.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. SEMINARS, 10-MINUTE BLUEPRINT, 10-MARK RUBRIC SCORER & TOPIC BANK -->
+    <section id="seminars" class="section">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <span class="pill pill-amber">10-Minute Seminar Blueprint • 10-Mark Rubric • Stream Topic Bank</span>
+            <h2 class="sec-title">Seminars, 10-Minute Blueprint, Rubric Scorer &amp; Topic Bank</h2>
+            <p class="sec-desc">10-minute presentation blueprint (8 min talk + 2 min Q&amp;A), interactive 10-mark rubric scorer, and interdisciplinary seminar topics.</p>
+          </div>
+        </div>
+
+        <div class="hero-grid" style="margin-bottom:22px;">
+          <div class="card">
+            <h3 style="margin:0 0 10px;font-size:18px;font-weight:800;color:var(--navy);">10-Minute Seminar Blueprint (8 Min Talk + 2 Min Q&amp;A)</h3>
+            <ol style="margin:0;padding-left:18px;font-size:13.5px;color:var(--slate);">
+              <li style="margin-bottom:8px;"><strong>Title &amp; Stream Context (Slide 1):</strong> Name, Roll No, Major Department, and seminar title.</li>
+              <li style="margin-bottom:8px;"><strong>Problem &amp; Relevance (Slides 2–3):</strong> Why this digital issue matters in your discipline.</li>
+              <li style="margin-bottom:8px;"><strong>Core Technical/Social Analysis (Slides 4–7):</strong> Evidence, Indian case study, and data.</li>
+              <li style="margin-bottom:8px;"><strong>Ethical &amp; Legal Lens (Slides 8–10):</strong> Privacy, equity, IT Act/DPDP, or IP considerations.</li>
+              <li><strong>Actionable Code of Conduct &amp; Sources (Slides 11–13):</strong> Practical takeaways and source citations.</li>
+            </ol>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
+              <h3 style="margin:0;font-size:18px;font-weight:800;color:var(--navy);">Interactive 10-Mark Seminar Rubric Scorer</h3>
+              <button id="resetRubricBtn" type="button" class="btn btn-outline btn-sm">Benchmark (8.5/10)</button>
+            </div>
+
+            <div class="field-group">
+              <div class="field-top">
+                <label for="rubConcept">Concept &amp; Depth (Max 3)</label>
+                <span id="rubConceptVal">2.5 / 3</span>
+              </div>
+              <input id="rubConcept" type="range" min="0" max="3" step="0.5" value="2.5" />
+            </div>
+
+            <div class="field-group">
+              <div class="field-top">
+                <label for="rubEthics">Ethical &amp; Legal Analysis (Max 3)</label>
+                <span id="rubEthicsVal">2.5 / 3</span>
+              </div>
+              <input id="rubEthics" type="range" min="0" max="3" step="0.5" value="2.5" />
+            </div>
+
+            <div class="field-group">
+              <div class="field-top">
+                <label for="rubClarity">Slide Clarity &amp; Citations (Max 2)</label>
+                <span id="rubClarityVal">2.0 / 2</span>
+              </div>
+              <input id="rubClarity" type="range" min="0" max="2" step="0.5" value="2.0" />
+            </div>
+
+            <div class="field-group">
+              <div class="field-top">
+                <label for="rubDelivery">Delivery &amp; Q&amp;A (Max 2)</label>
+                <span id="rubDeliveryVal">1.5 / 2</span>
+              </div>
+              <input id="rubDelivery" type="range" min="0" max="2" step="0.5" value="1.5" />
+            </div>
+
+            <div class="score-banner">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <strong style="font-size:15px;">Seminar Rubric Score:</strong>
+                <strong id="rubricTotalVal" style="font-size:18px;color:var(--teal);">8.5 / 10</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin:0 0 12px;font-size:18px;font-weight:800;color:var(--navy);">Interdisciplinary Seminar Topics Bank</h3>
+          <div class="table-box">
+            <table>
+              <thead>
+                <tr>
+                  <th>Stream</th>
+                  <th>Suggested Seminar Topic</th>
+                  <th>Primary Modules</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Commerce &amp; Management</strong></td>
+                  <td>UPI Fraud Prevention, Dark Patterns in E-Commerce &amp; Consumer Rights</td>
+                  <td><strong>Module 2 &amp; 4</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>Commerce &amp; Management</strong></td>
+                  <td>Financial Inclusion through Digital Public Infrastructure in Rural Kerala</td>
+                  <td><strong>Module 3</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>Arts, Literature &amp; Media</strong></td>
+                  <td>Deepfakes, Algorithmic Echo Chambers &amp; Fact-Checking in Digital Journalism</td>
+                  <td><strong>Module 1 &amp; 4</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>Arts, Literature &amp; Media</strong></td>
+                  <td>Copyright, Plagiarism &amp; Creative Commons in Digital Publishing and Translation</td>
+                  <td><strong>Module 4</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>Sciences &amp; Psychology</strong></td>
+                  <td>Digital Wellbeing, Attention Economy &amp; Adolescent Screen Ethics</td>
+                  <td><strong>Module 1 &amp; 3</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>Sciences &amp; Psychology</strong></td>
+                  <td>Patient Health Data Privacy &amp; Consent in Telemedicine Apps</td>
+                  <td><strong>Module 2 &amp; 4</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. NOTEBOOKLM STUDY HUB, VERIFIED PORTALS, SECTION QR CODES & ANCHOR CARDS -->
+    <section id="resources" class="section tinted" style="border-bottom:none;">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <span class="pill pill-teal">NotebookLM Study Hub • Verified Portals • Section QR Codes</span>
+            <h2 class="sec-title">NotebookLM Study Hub, Verified Portals, QR Codes &amp; Anchors</h2>
+            <p class="sec-desc">Quick access to NotebookLM workflow steps, verified Indian portals, scannable section QR codes, and anchor reference cards.</p>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:22px;">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
+            <h3 style="margin:0;font-size:18px;font-weight:800;color:var(--navy);">NotebookLM Study Hub</h3>
+            <div class="actions">
+              <a href="#classes" class="btn btn-teal btn-sm">Go to In-Card Panel</a>
+              <a href="https://notebooklm.google.com/" target="_blank" rel="noopener noreferrer" class="btn btn-navy btn-sm">Launch Google NotebookLM</a>
+            </div>
+          </div>
+          <p style="margin:0;font-size:13.5px;color:var(--slate);">
+            Select any of the 45 classes (<strong>H01–H45</strong>) in the class explorer above to generate unit-grounded study responses, flip flashcards, test yourself with 3 questions, or copy a tailored prompt into Google NotebookLM alongside your lecture notes.
+          </p>
+        </div>
+
+        <div class="grid-4" style="margin-bottom:22px;">
+          <a href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer" class="portal-link">
+            <div style="font-weight:800;color:var(--navy);font-size:14px;">National Cyber Crime Portal</div>
+            <div style="font-size:12.5px;color:var(--muted);margin-top:4px;">Report cyber fraud or call helpline <strong>1930</strong> (cybercrime.gov.in).</div>
+          </a>
+          <a href="https://www.cert-in.org.in/" target="_blank" rel="noopener noreferrer" class="portal-link">
+            <div style="font-weight:800;color:var(--navy);font-size:14px;">CERT-In Advisories</div>
+            <div style="font-size:12.5px;color:var(--muted);margin-top:4px;">Indian Computer Emergency Response Team alerts (cert-in.org.in).</div>
+          </a>
+          <a href="https://factcheck.pib.gov.in/" target="_blank" rel="noopener noreferrer" class="portal-link">
+            <div style="font-weight:800;color:var(--navy);font-size:14px;">PIB Fact Check</div>
+            <div style="font-size:12.5px;color:var(--muted);margin-top:4px;">Verify viral government claims (factcheck.pib.gov.in).</div>
+          </a>
+          <a href="https://creativecommons.org/choose/" target="_blank" rel="noopener noreferrer" class="portal-link">
+            <div style="font-weight:800;color:var(--navy);font-size:14px;">Creative Commons Chooser</div>
+            <div style="font-size:12.5px;color:var(--muted);margin-top:4px;">Select open licenses (creativecommons.org).</div>
+          </a>
+        </div>
+
+        <!-- Section QR Codes -->
+        <div class="grid-3" style="margin-bottom:22px;">
+          <div class="qr-card">
+            <div class="qr-frame" data-qr="#timetable" aria-hidden="true"></div>
+            <div>
+              <div style="font-weight:800;color:var(--navy);font-size:14px;">JM MDC Timetable QR</div>
+              <div style="font-size:12px;color:var(--teal);font-weight:700;">#timetable</div>
+              <div style="font-size:12px;color:var(--muted);margin-top:2px;">Tue, Thu, Fri • Hour 3</div>
+            </div>
+          </div>
+
+          <div class="qr-card">
+            <div class="qr-frame" data-qr="#classes" aria-hidden="true"></div>
+            <div>
+              <div style="font-weight:800;color:var(--navy);font-size:14px;">45 Classes (H01–H45) QR</div>
+              <div style="font-size:12px;color:var(--teal);font-weight:700;">#classes</div>
+              <div style="font-size:12px;color:var(--muted);margin-top:2px;">Notes, slides &amp; NotebookLM</div>
+            </div>
+          </div>
+
+          <div class="qr-card">
+            <div class="qr-frame" data-qr="#seminars" aria-hidden="true"></div>
+            <div>
+              <div style="font-weight:800;color:var(--navy);font-size:14px;">Seminars &amp; Rubrics QR</div>
+              <div style="font-size:12px;color:var(--teal);font-weight:700;">#seminars</div>
+              <div style="font-size:12px;color:var(--muted);margin-top:2px;">Blueprint, rubric &amp; topics</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section Anchor Reference Cards -->
+        <div class="grid-3">
+          <div class="anchor-box">
+            <div>
+              <div style="font-weight:800;color:var(--navy);font-size:15px;">Overview</div>
+              <div style="font-size:12px;font-weight:700;color:var(--teal);margin:2px 0 6px;">#home</div>
+              <div style="font-size:13px;color:var(--muted);">Course summary, instructor card &amp; filterable announcements.</div>
+            </div>
+            <a href="#home" class="btn btn-outline btn-sm">Go to #home</a>
+          </div>
+
+          <div class="anchor-box">
+            <div>
+              <div style="font-weight:800;color:var(--navy);font-size:15px;">JM MDC Timetable</div>
+              <div style="font-size:12px;font-weight:700;color:var(--teal);margin:2px 0 6px;">#timetable</div>
+              <div style="font-size:13px;color:var(--muted);">Compact schedule for Tuesday, Thursday &amp; Friday (Hr 3).</div>
+            </div>
+            <a href="#timetable" class="btn btn-outline btn-sm">Go to #timetable</a>
+          </div>
+
+          <div class="anchor-box">
+            <div>
+              <div style="font-weight:800;color:var(--navy);font-size:15px;">Syllabus &amp; CIE</div>
+              <div style="font-size:12px;font-weight:700;color:var(--teal);margin:2px 0 6px;">#syllabus</div>
+              <div style="font-size:13px;color:var(--muted);">CO1–CO4 table, 25-mark CIE estimator &amp; policy accordions.</div>
+            </div>
+            <a href="#syllabus" class="btn btn-outline btn-sm">Go to #syllabus</a>
+          </div>
+
+          <div class="anchor-box">
+            <div>
+              <div style="font-weight:800;color:var(--navy);font-size:15px;">45 Classes (H01–H45)</div>
+              <div style="font-size:12px;font-weight:700;color:var(--teal);margin:2px 0 6px;">#classes</div>
+              <div style="font-size:13px;color:var(--muted);">Unified class notes, slide deck &amp; in-card NotebookLM panel.</div>
+            </div>
+            <a href="#classes" class="btn btn-outline btn-sm">Go to #classes</a>
+          </div>
+
+          <div class="anchor-box">
+            <div>
+              <div style="font-weight:800;color:var(--navy);font-size:15px;">Modules &amp; Audit</div>
+              <div style="font-size:12px;font-weight:700;color:var(--teal);margin:2px 0 6px;">#modules</div>
+              <div style="font-size:13px;color:var(--muted);">Module tracking, ethics matrix, hygiene checklist &amp; quiz.</div>
+            </div>
+            <a href="#modules" class="btn btn-outline btn-sm">Go to #modules</a>
+          </div>
+
+          <div class="anchor-box">
+            <div>
+              <div style="font-weight:800;color:var(--navy);font-size:15px;">Seminars &amp; Rubrics</div>
+              <div style="font-size:12px;font-weight:700;color:var(--teal);margin:2px 0 6px;">#seminars</div>
+              <div style="font-size:13px;color:var(--muted);">10-minute blueprint, 10-mark rubric &amp; seminar topics.</div>
+            </div>
+            <a href="#seminars" class="btn btn-outline btn-sm">Go to #seminars</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>
+        <strong>Dr. Jiju A. Mathew</strong> • CSC2FM106 (JM MDC) • Dept. of Computer Science, St. Thomas College (Autonomous), Thrissur-680001
+      </div>
+      <div>
+        Even Semester (Oct 2026 – March 2027) • 45 Classes (H01–H45) • 25 CIE + 50 ESE = 75 Marks
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =====================================================================
+         1. INLINE SVG DATA-URI PORTRAIT AVATAR FOR DR. JIJU A. MATHEW
+            Never displays a broken image or fallback initials.
+         ===================================================================== */
+      const PORTRAIT_DATA_URI =
+        "data:image/svg+xml;utf8," +
+        encodeURIComponent(
+          `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+            <defs>
+              <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#0f2744"/>
+                <stop offset="100%" stop-color="#1b4372"/>
+              </linearGradient>
+            </defs>
+            <rect width="240" height="240" rx="28" fill="url(#bgGrad)"/>
+            <circle cx="120" cy="82" r="34" fill="#e6b88a"/>
+            <path d="M86 74c4-22 64-22 68 0-8-10-60-10-68 0z" fill="#1e293b"/>
+            <rect x="92" y="76" width="24" height="15" rx="4" fill="none" stroke="#f8fafc" stroke-width="2.4"/>
+            <rect x="124" y="76" width="24" height="15" rx="4" fill="none" stroke="#f8fafc" stroke-width="2.4"/>
+            <line x1="116" y1="83" x2="124" y2="83" stroke="#f8fafc" stroke-width="2.4"/>
+            <circle cx="104" cy="83" r="3" fill="#0f172a"/>
+            <circle cx="136" cy="83" r="3" fill="#0f172a"/>
+            <path d="M106 99q14 7 28 0" fill="none" stroke="#334155" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M111 105q9 5 18 0" fill="none" stroke="#7c2d12" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M52 216c8-42 35-65 68-65s60 23 68 65" fill="#7fa6c9"/>
+            <path d="M104 151l16 23 16-23" fill="none" stroke="#f8fafc" stroke-width="4" stroke-linejoin="round"/>
+            <rect x="72" y="191" width="96" height="24" rx="8" fill="#14968d"/>
+            <text x="120" y="207" text-anchor="middle" fill="#ffffff" font-family="Arial,sans-serif" font-size="11.5" font-weight="bold">DR. JIJU A. MATHEW</text>
+          </svg>`
+        );
+
+      const headerAvatarImg = document.getElementById("headerAvatarImg");
+      const cardAvatarImg = document.getElementById("cardAvatarImg");
+      if (headerAvatarImg) headerAvatarImg.src = PORTRAIT_DATA_URI;
+      if (cardAvatarImg) cardAvatarImg.src = PORTRAIT_DATA_URI;
+
+      /* =====================================================================
+         2. SYLLABUS UNITS (L01–L12) MAPPED TO ALL 45 CLASSES (H01–H45)
+            Module 1: 11h (H01–H11 -> L01: H01–H04, L02: H05–H08, L03: H09–H11)
+            Module 2: 12h (H12–H23 -> L04: H12–H15, L05: H16–H19, L06: H20–H23)
+            Module 3: 11h (H24–H34 -> L07: H24–H27, L08: H28–H31, L09: H32–H34)
+            Module 4: 11h (H35–H45 -> L10: H35–H38, L11: H39–H42, L12: H43–H45)
+         ===================================================================== */
+      const UNIT_SPECS = [
+        {
+          unitCode: "L01",
+          unitTitle: "Foundations of Digital Empowerment & Digital Literacy",
+          moduleNum: 1,
+          moduleLabel: "Module 1 (11h)",
+          co: "CO1",
+          hours: [1, 2, 3, 4],
+          sessionAngles: [
+            "Defining Digital Empowerment: Access, Capability & Ethical Agency",
+            "Dimensions of Digital Literacy: Operational, Information & Ethical Fluency",
+            "Digital Workflows Across FYUGP Disciplines Without Coding Barriers",
+            "Everyday Tool Audit: Productivity Gains vs. Privacy & Safety Trade-offs"
+          ],
+          baseNotes: [
+            "Digital empowerment equips citizens with equitable access to digital infrastructure, practical digital competencies, and ethical agency. Operating a smartphone or laptop is only a starting point; true digital literacy means verifying claims critically, collaborating safely across cloud tools, and participating responsibly in digital society.",
+            "Because CSC2FM106 serves students across all FYUGP streams, digital empowerment is framed around real academic, civic, and workplace tasks—documenting evidence, evaluating sources, communicating clearly, and protecting personal information."
+          ],
+          takeaways: [
+            "Three pillars of digital empowerment: Access (infrastructure), Capability (literacy), and Agency (ethical judgment).",
+            "Moving from passive content consumption to informed, responsible digital creation.",
+            "Core competencies: cloud collaboration, source verification, and digital communication etiquette."
+          ],
+          slides: [
+            {
+              title: "What is Digital Empowerment?",
+              points: [
+                "Bridging access with meaningful capability and ethical agency",
+                "Supporting confident participation in academic and civic digital life",
+                "Pairing technical ease with sound human judgment"
+              ],
+              speaker: "Introduce empowerment across Access, Capability, and Agency."
+            },
+            {
+              title: "Dimensions of Digital Literacy",
+              points: [
+                "Operational literacy: OS, browsers, cloud suites, and apps",
+                "Information literacy: checking credibility, context, and sources",
+                "Safety & ethical literacy: privacy protection and respectful conduct"
+              ],
+              speaker: "Show why digital literacy goes beyond basic button-clicking."
+            },
+            {
+              title: "Relevance Across All FYUGP Streams",
+              points: [
+                "Relevant to arts, commerce, sciences, and humanities alike",
+                "No prior programming background required",
+                "Builds habits that protect credibility and opportunity"
+              ],
+              speaker: "Connect digital empowerment to students' own major fields."
+            },
+            {
+              title: "Class Reflection & Tool Check",
+              points: [
+                "Identify 3–5 tools or platforms used this week",
+                "Note one workflow benefit and one privacy consideration",
+                "Share one insight with a neighboring classmate"
+              ],
+              speaker: "Lead a brief 5-minute discussion on everyday digital tools."
+            }
+          ]
+        },
+        {
+          unitCode: "L02",
+          unitTitle: "Traditional Ethics vs. Digital Ethics & Moral Compass",
+          moduleNum: 1,
+          moduleLabel: "Module 1 (11h)",
+          co: "CO4",
+          hours: [5, 6, 7, 8],
+          sessionAngles: [
+            "Moral Compass Online: Asking 'Should We?' Alongside 'Can We?'",
+            "Speed, Reach, Pseudonymity & Permanence in Digital Interactions",
+            "Accountability, Informed Consent & Informational Integrity",
+            "Case Analysis: Group Chats, Forwards & Digital Footprints"
+          ],
+          baseNotes: [
+            "Digital ethics examines how moral principles guide human choices when mediated by networks, feeds, and screens. Unlike face-to-face offline talk, digital actions often spread rapidly, reach wide audiences, permit pseudonymity, and leave persistent traces.",
+            "A reliable moral compass centers on personal accountability, informed consent before sharing others' details or images, accuracy in what we forward, and fairness toward others."
+          ],
+          takeaways: [
+            "Key shifts online: speed, wide reach, pseudonymity, and persistent records.",
+            "Core standards: personal accountability, consent, accuracy, and fairness.",
+            "Screenshots and forwards outlast casual remarks in conversation."
+          ],
+          slides: [
+            {
+              title: "Navigating the Digital Moral Compass",
+              points: [
+                "Ask 'Should we share or do this?' before acting",
+                "Digital tools amplify both helpfulness and potential harm",
+                "Personal accountability remains with the human user"
+              ],
+              speaker: "Frame ethical judgment as everyday decision-making."
+            },
+            {
+              title: "Offline vs. Digital Dynamics",
+              points: [
+                "Speed: instant resharing vs. gradual local conversation",
+                "Permanence: copies, caches, and screenshots persist",
+                "Pseudonymity: distance can lower empathy if unchecked"
+              ],
+              speaker: "Contrast offline norms with digital communication traits."
+            },
+            {
+              title: "Consent & Respect for Others",
+              points: [
+                "Seek permission before posting photos, chats, or personal info",
+                "Avoid amplifying unverified rumors or personal attacks",
+                "Treat online peers with the same dignity expected in person"
+              ],
+              speaker: "Highlight consent and empathy in group chats and social media."
+            },
+            {
+              title: "Case Discussion",
+              points: [
+                "Analyze a viral or unverified message shared in a group",
+                "Identify who could be harmed and how",
+                "Agree on a 'verify before forwarding' norm"
+              ],
+              speaker: "Facilitate a structured case discussion with students."
+            }
+          ]
+        },
+        {
+          unitCode: "L03",
+          unitTitle: "Algorithmic Influence, Attention Economy & Digital Wellbeing",
+          moduleNum: 1,
+          moduleLabel: "Module 1 (11h)",
+          co: "CO4",
+          hours: [9, 10, 11],
+          sessionAngles: [
+            "Attention Economy & Feed Ranking: How Engagement Is Prioritized",
+            "Filter Bubbles, Echo Chambers & Deceptive Dark Patterns",
+            "Digital Wellbeing Habits: Notification Hygiene, Focus & Rest"
+          ],
+          baseNotes: [
+            "Many digital platforms compete for user attention using ranked feeds, continuous scrolling, and frequent alerts. Over time, engagement-driven ranking can create filter bubbles and echo chambers while fragmenting sustained focus.",
+            "Deceptive design ('dark patterns') nudges users into unintended subscriptions, data sharing, or purchases. Intentional digital wellbeing involves managing notifications, spotting dark patterns, and protecting study and sleep routines."
+          ],
+          takeaways: [
+            "Ranked feeds often favor high-engagement or emotional content.",
+            "Filter bubbles and echo chambers can narrow exposure to diverse viewpoints.",
+            "Dark patterns use tricky UI nudges; intentional habits restore focus."
+          ],
+          slides: [
+            {
+              title: "The Attention Economy",
+              points: [
+                "Feeds rank content to sustain attention and interaction",
+                "Emotional or sensational items often gain extra traction",
+                "Unmonitored scrolling can erode study time and rest"
+              ],
+              speaker: "Explain how attention and engagement shape platform feeds."
+            },
+            {
+              title: "Filter Bubbles & Dark Patterns",
+              points: [
+                "Repeated clicks on similar posts narrow future recommendations",
+                "Dark patterns hide costs, complicate opt-outs, or nudge clicks",
+                "Critical awareness helps users spot manipulative prompts"
+              ],
+              speaker: "Show how algorithmic ranking and dark patterns interact."
+            },
+            {
+              title: "Building Digital Wellbeing",
+              points: [
+                "Silence non-essential notifications during study hours",
+                "Set clear screen boundaries before sleep",
+                "Seek diverse, credible sources beyond a single feed"
+              ],
+              speaker: "Have students pick one practical digital wellbeing habit."
+            },
+            {
+              title: "Weekly Wellbeing Check",
+              points: [
+                "Review screen time patterns honestly",
+                "Identify one distracting app or alert to tune",
+                "Track focus improvements over the week"
+              ],
+              speaker: "Encourage self-monitoring rather than all-or-nothing rules."
+            }
+          ]
+        },
+        {
+          unitCode: "L04",
+          unitTitle: "Cyber Threat Landscape: Phishing, Social Engineering & Malware",
+          moduleNum: 2,
+          moduleLabel: "Module 2 (12h)",
+          co: "CO2",
+          hours: [12, 13, 14, 15],
+          sessionAngles: [
+            "Social Engineering & Psychological Triggers: Urgency, Fear & Authority",
+            "Spotting Phishing Emails, Smishing SMS, Vishing Calls & Fake Links",
+            "Malware Types, Pirated Software Risks & Mobile App Permissions",
+            "Hands-On Red-Flag Inspection & Safe Browsing Habits"
+          ],
+          baseNotes: [
+            "Social engineering manipulates human trust and emotion—using urgency, fear, rewards, or fake authority—to trick users into sharing credentials, OTPs, or funds. Common vectors include phishing emails, smishing SMS messages, vishing calls, and misleading links or QR codes.",
+            "Malware (such as trojans, spyware, and ransomware) can compromise devices through untrusted files, pirated installers, or excessive app permissions. Slowing down to verify senders, domains, and permissions prevents most attacks."
+          ],
+          takeaways: [
+            "Attackers frequently exploit urgency and trust rather than technical flaws alone.",
+            "Verify links, domains, and unexpected requests via an independent official channel.",
+            "Avoid pirated software and grant only necessary permissions to apps."
+          ],
+          slides: [
+            {
+              title: "Human-Centric Cyber Threats",
+              points: [
+                "Social engineering relies on urgency, fear, authority, or offers",
+                "Phishing, smishing, and vishing adapt across email, SMS, and voice",
+                "Pause before reacting to urgent demands"
+              ],
+              speaker: "Highlight why pausing to verify stops social engineering."
+            },
+            {
+              title: "Spotting Phishing & Deceptive Links",
+              points: [
+                "Check sender addresses and domain spelling carefully",
+                "Beware unexpected links asking for passwords, PINs, or OTPs",
+                "Confirm requests through an official website or known contact"
+              ],
+              speaker: "Walk through practical red flags in suspicious messages."
+            },
+            {
+              title: "Malware & App Permissions",
+              points: [
+                "Trojans, spyware, and ransomware threaten data and devices",
+                "Pirated software and unknown installers carry high risk",
+                "Review permissions and keep OS/apps updated"
+              ],
+              speaker: "Explain malware risks and permission hygiene on phones/PCs."
+            },
+            {
+              title: "Red-Flag Inspection Drill",
+              points: [
+                "Spot urgency cues, mismatched senders, and risky actions",
+                "Identify what asset the message seeks",
+                "State the safest response"
+              ],
+              speaker: "Run a quick classroom red-flag check."
+            }
+          ]
+        },
+        {
+          unitCode: "L05",
+          unitTitle: "Authentication, Passwords, MFA & Encryption Basics",
+          moduleNum: 2,
+          moduleLabel: "Module 2 (12h)",
+          co: "CO2",
+          hours: [16, 17, 18, 19],
+          sessionAngles: [
+            "Passphrases vs. Password Reuse & Credential Stuffing Risks",
+            "Multi-Factor Authentication (MFA): Authenticator Apps, Passkeys & Factors",
+            "Encryption Basics: Protecting Data in Transit (HTTPS) and at Rest",
+            "Account Hardening Lab: Securing Email, Cloud & Campus Accounts"
+          ],
+          baseNotes: [
+            "Reusing passwords across multiple accounts means a breach on one site can endanger others. Long, unique passphrases—ideally stored in a trusted password manager—are far stronger than short passwords.",
+            "Multi-Factor Authentication (MFA) adds a second verification layer beyond a password. Encryption protects data confidentiality in transit (such as HTTPS connections) and at rest (such as encrypted devices), making intercepted or stored data unreadable without proper keys."
+          ],
+          takeaways: [
+            "Use long, unique passphrases per account; never reuse passwords on critical logins.",
+            "Enable MFA—preferring authenticator apps or passkeys over SMS where available.",
+            "Encryption safeguards confidentiality across networks and stored devices."
+          ],
+          slides: [
+            {
+              title: "Strong Passphrases & No Reuse",
+              points: [
+                "Password reuse lets one leak affect multiple accounts",
+                "Long passphrases resist guessing better than short strings",
+                "Password managers help maintain unique credentials"
+              ],
+              speaker: "Explain why unique passphrases matter for every account."
+            },
+            {
+              title: "Multi-Factor Authentication (MFA)",
+              points: [
+                "Adds a second verification check beyond your password",
+                "Authenticator apps or passkeys offer stronger defense than SMS alone",
+                "Reject unexpected MFA prompts you did not start"
+              ],
+              speaker: "Show how MFA protects email and cloud accounts."
+            },
+            {
+              title: "Encryption in Everyday Life",
+              points: [
+                "Protects data in transit (HTTPS) and at rest (device storage)",
+                "Scrambles data into ciphertext without authorized keys",
+                "Works alongside strong access control and updates"
+              ],
+              speaker: "Keep encryption clear, intuitive, and practical."
+            },
+            {
+              title: "Account Hardening Checklist",
+              points: [
+                "Turn on MFA for primary email and cloud drive",
+                "Replace weak or reused passwords on key accounts",
+                "Enable screen lock on phones and laptops"
+              ],
+              speaker: "Connect directly to the Cyber Hygiene Self-Audit."
+            }
+          ]
+        },
+        {
+          unitCode: "L06",
+          unitTitle: "Safe Digital Payments, UPI Hygiene & Incident Response",
+          moduleNum: 2,
+          moduleLabel: "Module 2 (12h)",
+          co: "CO2",
+          hours: [20, 21, 22, 23],
+          sessionAngles: [
+            "UPI Safety Golden Rule: PIN Is for Sending Money Only",
+            "Avoiding Fake Support Numbers, KYC Traps & Screen-Sharing Apps",
+            "Incident Response: Freezing Accounts, Evidence & Helpline 1930",
+            "Backup & Recovery Readiness for Personal and Academic Data"
+          ],
+          baseNotes: [
+            "Digital payments such as UPI offer fast convenience but demand disciplined habits. Entering your UPI PIN authorizes sending/debiting funds—you do not enter a UPI PIN to receive money.",
+            "Never install remote screen-sharing apps at the request of an unverified caller claiming to be from a bank or support desk. If unauthorized financial activity occurs, immediately block compromised channels, save transaction details, and report via cybercrime.gov.in and helpline 1930."
+          ],
+          takeaways: [
+            "UPI PIN is for sending/authorizing money—never to receive funds.",
+            "Never share OTPs/PINs or install screen-sharing apps for strangers.",
+            "Act fast during incidents: block channels, keep proof, and call 1930 / use cybercrime.gov.in."
+          ],
+          slides: [
+            {
+              title: "UPI & Digital Payment Hygiene",
+              points: [
+                "UPI PIN debits/authorizes money—never enter PIN to receive",
+                "Verify payee name, ID, and amount before confirming",
+                "Treat unexpected payment links or QR prompts with caution"
+              ],
+              speaker: "Emphasize the golden rule of UPI PIN safety."
+            },
+            {
+              title: "Avoiding Impersonation & Remote Traps",
+              points: [
+                "Verify official support numbers rather than random search results",
+                "Never share OTPs, PINs, CVVs, or banking passwords",
+                "Do not install screen-sharing apps for unverified callers"
+              ],
+              speaker: "Discuss common payment scam tactics and defenses."
+            },
+            {
+              title: "Rapid Incident Response (1930)",
+              points: [
+                "Block affected cards, UPI IDs, or bank access immediately",
+                "Call helpline 1930 and file on cybercrime.gov.in promptly",
+                "Save transaction IDs, reference numbers, and screenshots"
+              ],
+              speaker: "Stress quick reporting and preserving transaction records."
+            },
+            {
+              title: "File Backups & Recovery",
+              points: [
+                "Back up important coursework and personal files regularly",
+                "Keep copies across more than one location",
+                "Verify that backups can be restored cleanly"
+              ],
+              speaker: "Connect digital payment safety with data resilience."
+            }
+          ]
+        },
+        {
+          unitCode: "L07",
+          unitTitle: "Dimensions of the Digital Divide & Social Equity",
+          moduleNum: 3,
+          moduleLabel: "Module 3 (11h)",
+          co: "CO3",
+          hours: [24, 25, 26, 27],
+          sessionAngles: [
+            "Beyond Connectivity: Access, Affordability, Skills & Meaningful Use",
+            "Rural-Urban, Socio-Economic, Gender & Generational Divides",
+            "Linguistic Barriers & Local-Language Digital Participation",
+            "Designing Inclusive Community & Campus Solutions"
+          ],
+          baseNotes: [
+            "The digital divide encompasses gaps in physical connectivity, device ownership, data affordability, regional language support, digital skills, and confidence. Unequal digital access can reinforce existing educational and economic disparities.",
+            "Analyzing socio-economic, linguistic, and demographic factors helps students propose practical, inclusive solutions—such as local-language guidance, peer mentoring, and accessible service design."
+          ],
+          takeaways: [
+            "Digital divide includes access, affordability, language, skills, and effective use.",
+            "Economic, regional, age, and language factors shape who benefits from digital tools.",
+            "Inclusive design and local mentoring help bridge equity gaps."
+          ],
+          slides: [
+            {
+              title: "Dimensions of the Digital Divide",
+              points: [
+                "More than connection status alone—includes devices, cost, and skills",
+                "Affects learning, employment, and access to public services",
+                "Requires attention to equity and context"
+              ],
+              speaker: "Introduce multiple dimensions of the digital divide."
+            },
+            {
+              title: "Social, Economic & Age Factors",
+              points: [
+                "Differences in device capability and reliable bandwidth",
+                "Varying familiarity across age groups and communities",
+                "Cost barriers for devices and continuous connectivity"
+              ],
+              speaker: "Discuss how structural factors shape digital access."
+            },
+            {
+              title: "Language & Local Relevance",
+              points: [
+                "English-dominant interfaces can exclude non-English speakers",
+                "Regional-language support broadens comprehension and trust",
+                "Locally relevant resources increase practical value"
+              ],
+              speaker: "Highlight regional language access and local relevance."
+            },
+            {
+              title: "Inclusive Solutions Lens",
+              points: [
+                "Simplify workflows and avoid unnecessary barriers",
+                "Support peer digital literacy and clear guidance",
+                "Evaluate solutions by who might be left out"
+              ],
+              speaker: "Guide students toward analytical, inclusive proposals (CO3)."
+            }
+          ]
+        },
+        {
+          unitCode: "L08",
+          unitTitle: "Digital Public Infrastructure & Citizen E-Governance",
+          moduleNum: 3,
+          moduleLabel: "Module 3 (11h)",
+          co: "CO1",
+          hours: [28, 29, 30, 31],
+          sessionAngles: [
+            "Digital Public Infrastructure (DPI): Foundations of Citizen Services",
+            "DigiLocker, UMANG & E-Governance Portals in Everyday Life",
+            "Safe Practices on Shared Computers, Kiosks & Public Terminals",
+            "Evaluating Citizen Service Usability, Transparency & Privacy"
+          ],
+          baseNotes: [
+            "Digital Public Infrastructure (DPI) provides shared digital systems that enable paperless, verifiable, and accessible public and financial services—such as DigiLocker, UMANG, e-District portals, and UPI.",
+            "Using citizen portals effectively involves verifying official web addresses, safeguarding personal credentials, logging out completely on shared or kiosk terminals, and removing downloaded personal files from public machines."
+          ],
+          takeaways: [
+            "DPI and e-governance portals support faster, more transparent public service access.",
+            "Always use official portals and verify digital records properly.",
+            "Log out and clear session traces when using shared or public devices."
+          ],
+          slides: [
+            {
+              title: "Digital Public Infrastructure",
+              points: [
+                "Shared foundational systems supporting public and financial services",
+                "Promotes paperless, verifiable, and accessible delivery",
+                "Connects citizens with official services and records"
+              ],
+              speaker: "Explain the concept of Digital Public Infrastructure."
+            },
+            {
+              title: "Citizen E-Governance Portals",
+              points: [
+                "DigiLocker: digital access to verifiable documents and certificates",
+                "UMANG & e-District services: streamlined citizen access",
+                "UPI: interoperable payments across daily services"
+              ],
+              speaker: "Review key citizen-facing platforms and their roles."
+            },
+            {
+              title: "Shared & Public Device Hygiene",
+              points: [
+                "Check official domains before entering personal details",
+                "Log out of accounts and close private/incognito windows",
+                "Delete downloaded personal files from shared computers"
+              ],
+              speaker: "Emphasize safety on shared terminals and service kiosks."
+            },
+            {
+              title: "Practical Literacy Check",
+              points: [
+                "Identify how to verify an official portal URL",
+                "List two steps before leaving a shared computer",
+                "Connect service access to citizen empowerment"
+              ],
+              speaker: "Reinforce practical digital literacy (CO1)."
+            }
+          ]
+        },
+        {
+          unitCode: "L09",
+          unitTitle: "Inclusive Design, Web Accessibility & Assistive Technologies",
+          moduleNum: 3,
+          moduleLabel: "Module 3 (11h)",
+          co: "CO3",
+          hours: [32, 33, 34],
+          sessionAngles: [
+            "Web Accessibility & POUR Principles: Perceivable, Operable, Understandable, Robust",
+            "Assistive Technologies: Screen Readers, Captions & Alternative Inputs",
+            "Accessible Documents & Slides: Alt Text, Contrast & Clear Structure"
+          ],
+          baseNotes: [
+            "Digital accessibility ensures people with visual, auditory, motor, or cognitive disabilities can perceive, navigate, and use digital content effectively. Core accessibility principles hold that content should be Perceivable, Operable, Understandable, and Robust (POUR).",
+            "Assistive technologies—including screen readers, captions, transcripts, magnifiers, and keyboard/switch controls—bridge access when content is well structured. Adding alt text, maintaining contrast, and using clear headings help everyone."
+          ],
+          takeaways: [
+            "Accessibility removes avoidable barriers for persons with disabilities.",
+            "POUR principles: Perceivable, Operable, Understandable, and Robust.",
+            "Alt text, captions, good contrast, and clear headings improve usability for all."
+          ],
+          slides: [
+            {
+              title: "Accessibility as Inclusion",
+              points: [
+                "Poor design can exclude users with visual, hearing, motor, or cognitive needs",
+                "Accessibility supports equal participation in study and work",
+                "Clear structure helps every reader"
+              ],
+              speaker: "Present accessibility as a key pillar of inclusion."
+            },
+            {
+              title: "POUR Accessibility Principles",
+              points: [
+                "Perceivable: text alternatives, captions, and strong contrast",
+                "Operable: keyboard-friendly navigation and clear focus",
+                "Understandable & Robust: clear wording and assistive-tech support"
+              ],
+              speaker: "Explain Perceivable, Operable, Understandable, and Robust."
+            },
+            {
+              title: "Assistive Technologies & Good Habits",
+              points: [
+                "Screen readers, captions, and voice/keyboard tools aid access",
+                "Write meaningful alt text for informative images",
+                "Maintain high text contrast and logical headings"
+              ],
+              speaker: "Show concrete ways to make slides and documents accessible."
+            },
+            {
+              title: "Seminar Slide Accessibility Check",
+              points: [
+                "Check font legibility and contrast on your slides",
+                "Add descriptions for charts or diagrams",
+                "Keep layout clean and easy to follow"
+              ],
+              speaker: "Apply accessibility practices to upcoming seminars."
+            }
+          ]
+        },
+        {
+          unitCode: "L10",
+          unitTitle: "Indian Cyber Laws: IT Act, 2000 & Data Protection Principles",
+          moduleNum: 4,
+          moduleLabel: "Module 4 (11h)",
+          co: "CO4",
+          hours: [35, 36, 37, 38],
+          sessionAngles: [
+            "Legal Accountability in Cyberspace & Overview of IT Act, 2000",
+            "Key Cyber Offenses: Identity Theft, Personation & Privacy Breaches",
+            "Data Protection Principles: Consent, Purpose Limitation & Minimization",
+            "Evaluating Data Collection & Privacy Rights in Everyday Services"
+          ],
+          baseNotes: [
+            "Digital actions occur within legal boundaries—online anonymity does not remove legal responsibility. In India, the Information Technology Act, 2000 addresses electronic records, cyber offenses (such as identity theft, cheating by personation, and privacy violations), and enforcement.",
+            "Modern data protection principles—including those in India's Digital Personal Data Protection (DPDP) framework—emphasize clear and informed consent, purpose limitation, data minimization, security safeguards, and individual rights over personal data."
+          ],
+          takeaways: [
+            "Cyberspace carries legal accountability; online actions leave traceable records.",
+            "IT Act, 2000 covers key cyber offenses including identity theft and personation.",
+            "Data protection centers on informed consent, purpose limitation, minimization, and safeguards."
+          ],
+          slides: [
+            {
+              title: "Cyber Law & Legal Accountability",
+              points: [
+                "Online activity is governed by statutory law",
+                "Digital evidence and logs can be examined legally",
+                "Knowing basic rules helps prevent harm and liability"
+              ],
+              speaker: "Introduce legal accountability in digital spaces."
+            },
+            {
+              title: "IT Act, 2000 Overview",
+              points: [
+                "Recognizes electronic records and governs digital transactions",
+                "Addresses offenses like identity theft, personation, and privacy breach",
+                "Supports legal remedies and cybercrime investigation"
+              ],
+              speaker: "Cover key IT Act, 2000 concepts clearly for undergraduates."
+            },
+            {
+              title: "Data Protection Principles",
+              points: [
+                "Lawful purpose and clear, informed consent",
+                "Data minimization: collect only what is necessary",
+                "Security safeguards and individual data rights"
+              ],
+              speaker: "Explain consent, purpose limitation, minimization, and safeguards."
+            },
+            {
+              title: "Evaluating Privacy Practices",
+              points: [
+                "Question apps asking for excessive personal permissions",
+                "Review privacy notices and account data controls",
+                "Connect legal rules with ethical judgment"
+              ],
+              speaker: "Prompt students to evaluate data practices critically (CO4)."
+            }
+          ]
+        },
+        {
+          unitCode: "L11",
+          unitTitle: "Intellectual Property Rights, Plagiarism & Creative Commons",
+          moduleNum: 4,
+          moduleLabel: "Module 4 (11h)",
+          co: "CO4",
+          hours: [39, 40, 41, 42],
+          sessionAngles: [
+            "Intellectual Property Rights (IPR): Copyright, Patents & Trademarks",
+            "Academic Integrity, Citation Standards & Avoiding Plagiarism",
+            "Creative Commons Licenses: BY, NC, SA, ND & Public Domain",
+            "Practical Attribution: Citing Text, Images, Data & AI Assistance"
+          ],
+          baseNotes: [
+            "Intellectual Property Rights (IPR)—including copyright, patents, and trademarks—protect creators' works, inventions, and identifiers. Copyright protects original literary, artistic, musical, and software works; public availability online does not grant unrestricted reuse.",
+            "Plagiarism is presenting another's words, ideas, code, or media as your own without proper credit. Creative Commons (CC) licenses (such as CC BY, CC BY-NC, CC BY-SA, and CC0) clarify how works may be shared or adapted under stated conditions."
+          ],
+          takeaways: [
+            "Copyright protects original expression; always verify license permissions before reuse.",
+            "Avoid plagiarism by citing sources accurately and transparently.",
+            "Creative Commons licenses define reuse rules (e.g., BY = credit, NC = non-commercial)."
+          ],
+          slides: [
+            {
+              title: "Intellectual Property & Copyright",
+              points: [
+                "IPR covers copyright, patents, trademarks, and related rights",
+                "Original works enjoy copyright protection upon creation",
+                "Available online does not automatically mean free to reuse"
+              ],
+              speaker: "Clarify copyright basics and reuse boundaries."
+            },
+            {
+              title: "Plagiarism & Academic Integrity",
+              points: [
+                "Plagiarism includes uncredited copying or improper paraphrasing",
+                "Cite quotes, ideas, figures, and datasets accurately",
+                "Follow course rules on disclosing study/AI assistance"
+              ],
+              speaker: "Reinforce citation and academic honesty."
+            },
+            {
+              title: "Creative Commons Licenses",
+              points: [
+                "CC BY: allows reuse/adaptation with attribution",
+                "NC: restricts commercial use of the licensed work",
+                "SA & ND: govern share-alike and adaptation terms"
+              ],
+              speaker: "Explain common Creative Commons license conditions."
+            },
+            {
+              title: "Proper Attribution Practice",
+              points: [
+                "Record title, creator/source, link, and license type",
+                "Confirm commercial or modification permissions",
+                "Include clear credits in seminars and reports"
+              ],
+              speaker: "Give a clear attribution checklist for student work."
+            }
+          ]
+        },
+        {
+          unitCode: "L12",
+          unitTitle: "Combating Misinformation, Cyberbullying & Digital Citizenship",
+          moduleNum: 4,
+          moduleLabel: "Module 4 (11h)",
+          co: "CO4",
+          hours: [43, 44, 45],
+          sessionAngles: [
+            "Fact-Checking & Verifying Claims Before Sharing",
+            "Addressing Cyberbullying, Harassment & Online Harm Safely",
+            "Personal Digital Citizenship Code & Capstone Synthesis"
+          ],
+          baseNotes: [
+            "Misinformation and manipulated media spread rapidly when people react before checking sources. Verifying original reporting, checking dates and context, and cross-checking credible sources help stop false claims from spreading.",
+            "Responsible digital citizenship also means refusing to participate in cyberbullying or harassment, preserving evidence and using reporting channels when harm occurs, and maintaining an ethical, constructive digital presence."
+          ],
+          takeaways: [
+            "Verify claims and context before sharing—do not let urgency or emotion bypass checks.",
+            "Respond to cyberbullying safely: avoid piling on, save evidence, report, and seek support.",
+            "Ethical digital citizenship brings together technical safety, law, truth, and respect."
+          ],
+          slides: [
+            {
+              title: "Fact-Checking & Misinformation",
+              points: [
+                "Pause before sharing sensational or urgent claims",
+                "Check original sources, dates, and credible outlets",
+                "Watch for out-of-context images or recycled posts"
+              ],
+              speaker: "Highlight practical habits for checking claims."
+            },
+            {
+              title: "Standing Against Cyberbullying",
+              points: [
+                "Do not join harassment or share private information",
+                "Save records/screenshots and use platform reporting tools",
+                "Seek support from trusted faculty or authorities when needed"
+              ],
+              speaker: "Discuss safe, constructive responses to online harm."
+            },
+            {
+              title: "Digital Citizenship & Capstone",
+              points: [
+                "Combine digital skills with security and legal awareness",
+                "Verify information, respect IP, and protect privacy",
+                "Uphold ethical standards across study, work, and society"
+              ],
+              speaker: "Summarize the 45-hour course around ethical digital empowerment."
+            },
+            {
+              title: "Personal Pledge & Wrap-Up",
+              points: [
+                "Commit to two concrete ethical and safety habits",
+                "Apply critical evaluation in future coursework",
+                "Share constructive digital practices with peers"
+              ],
+              speaker: "Conclude the 45-hour teaching plan with a reflection prompt."
+            }
+          ]
+        }
+      ];
+
+      /* Build all 45 classes (Hour 1..45 -> H01..H45) */
+      const CLASSES_45 = [];
+      for (let h = 1; h <= 45; h++) {
+        const code = "H" + String(h).padStart(2, "0");
+        const spec = UNIT_SPECS.find((u) => u.hours.includes(h)) || UNIT_SPECS[0];
+        const idxInUnit = spec.hours.indexOf(h);
+        const angle = spec.sessionAngles[idxInUnit] || spec.unitTitle;
+
+        const hourNotes = [
+          `Class ${code} (Hour ${h} of 45) focuses on "${angle}" under ${spec.unitCode}: ${spec.unitTitle} (${spec.moduleLabel}, ${spec.co}).`,
+          spec.baseNotes[0],
+          spec.baseNotes[1]
+        ];
+
+        const hourSlides = spec.slides.map((s, sIdx) => ({
+          tag: `${code} • Slide ${sIdx + 1} / ${spec.slides.length}`,
+          title: sIdx === 0 ? `${code}: ${angle}` : s.title,
+          points: s.points,
+          speaker: `${code} (${spec.unitCode}): ${s.speaker}`
+        }));
+
+        CLASSES_45.push({
+          hourNum: h,
+          code,
+          moduleNum: spec.moduleNum,
+          moduleLabel: spec.moduleLabel,
+          unitCode: spec.unitCode,
+          unitTitle: spec.unitTitle,
+          co: spec.co,
+          sessionTitle: `${code} — ${angle}`,
+          sessionFocus: `Syllabus Unit ${spec.unitCode}: ${spec.unitTitle} • ${spec.moduleLabel} • Outcome ${spec.co}`,
+          notes: hourNotes,
+          takeaways: spec.takeaways,
+          slides: hourSlides
+        });
+      }
+
+      /* =====================================================================
+         3. ANNOUNCEMENTS FILTER & COURSE POLICY ACCORDIONS
+         ===================================================================== */
+      const annChips = document.querySelectorAll("[data-ann]");
+      const notices = document.querySelectorAll(".notice");
+      annChips.forEach((chip) => {
+        chip.addEventListener("click", function () {
+          const cat = chip.getAttribute("data-ann");
+          annChips.forEach((c) => c.classList.toggle("active", c === chip));
+          notices.forEach((n) => {
+            n.classList.toggle("hidden", !(cat === "ALL" || n.getAttribute("data-cat") === cat));
+          });
+        });
+      });
+
+      document.querySelectorAll(".acc-trigger").forEach((trig) => {
+        trig.addEventListener("click", function () {
+          const panelId = trig.getAttribute("data-acc");
+          const panel = document.getElementById(panelId);
+          if (!panel) return;
+          const isOpen = !panel.classList.contains("hidden");
+          panel.classList.toggle("hidden", isOpen);
+          trig.setAttribute("aria-expanded", String(!isOpen));
+          const sign = trig.querySelector(".acc-sign");
+          if (sign) sign.textContent = isOpen ? "+" : "−";
+        });
+      });
+
+      /* =====================================================================
+         4. 25-MARK CIE ESTIMATOR
+         ===================================================================== */
+      const cieTest = document.getElementById("cieTest");
+      const cieSem = document.getElementById("cieSem");
+      const cieAtt = document.getElementById("cieAtt");
+      const resetCieBtn = document.getElementById("resetCieBtn");
+
+      function updateCieEstimator() {
+        const t = parseFloat(cieTest.value) || 0;
+        const s = parseFloat(cieSem.value) || 0;
+        const a = parseFloat(cieAtt.value) || 0;
+        const sum = t + s + a;
+        document.getElementById("cieTestDisp").textContent = `${t} / 10`;
+        document.getElementById("cieSemDisp").textContent = `${s} / 10`;
+        document.getElementById("cieAttDisp").textContent = `${a} / 5`;
+        document.getElementById("cieTotalDisp").textContent = `${sum} / 25`;
+        document.getElementById("cieSummaryLine").textContent =
+          `Internal Test ${t}/10 + Seminar ${s}/10 + Assignments/Attendance ${a}/5 = ${sum}/25 (25 CIE + 50 ESE = 75 total).`;
+      }
+
+      [cieTest, cieSem, cieAtt].forEach((el) => el.addEventListener("input", updateCieEstimator));
+      resetCieBtn.addEventListener("click", function () {
+        cieTest.value = 8;
+        cieSem.value = 8;
+        cieAtt.value = 5;
+        updateCieEstimator();
+      });
+
+      /* =====================================================================
+         5. 45-CLASS UNIFIED CARD + IN-CARD NOTEBOOKLM & STUDY ASSISTANT
+         ===================================================================== */
+      let selectedHourNum = 1;
+      let currentSlideIdx = 0;
+      let modFilter = "ALL";
+      let unitFilter = "ALL";
+      let searchFilter = "";
+      let activePromptPreset = "SIMPLE";
+
+      const hourStrip = document.getElementById("hourStrip");
+      const unitFilterSelect = document.getElementById("unitFilterSelect");
+      const classSearchInput = document.getElementById("classSearchInput");
+      const filterMatchCount = document.getElementById("filterMatchCount");
+      const classActionFeedback = document.getElementById("classActionFeedback");
+
+      const metaHourPill = document.getElementById("metaHourPill");
+      const metaModulePill = document.getElementById("metaModulePill");
+      const metaUnitPill = document.getElementById("metaUnitPill");
+      const metaCoPill = document.getElementById("metaCoPill");
+      const classSessionTitle = document.getElementById("classSessionTitle");
+      const classSessionFocus = document.getElementById("classSessionFocus");
+      const classNotesBody = document.getElementById("classNotesBody");
+      const classTakeawaysList = document.getElementById("classTakeawaysList");
+
+      const deckTitleText = document.getElementById("deckTitleText");
+      const slideNumBadge = document.getElementById("slideNumBadge");
+      const slideTagPill = document.getElementById("slideTagPill");
+      const slideTitleH4 = document.getElementById("slideTitleH4");
+      const slideBulletsUl = document.getElementById("slideBulletsUl");
+      const slideSpeakerDiv = document.getElementById("slideSpeakerDiv");
+      const slideDotsDiv = document.getElementById("slideDotsDiv");
+      const prevSlideBtn = document.getElementById("prevSlideBtn");
+      const nextSlideBtn = document.getElementById("nextSlideBtn");
+      const prevClassBtn = document.getElementById("prevClassBtn");
+      const nextClassBtn = document.getElementById("nextClassBtn");
+
+      const nlmContextHeading = document.getElementById("nlmContextHeading");
+      const customDoubtInput = document.getElementById("customDoubtInput");
+      const nlmPromptTextarea = document.getElementById("nlmPromptTextarea");
+      const nlmGroundedOutput = document.getElementById("nlmGroundedOutput");
+      const nlmFeedback = document.getElementById("nlmFeedback");
+
+      function getActiveClass() {
+        return CLASSES_45.find((c) => c.hourNum === selectedHourNum) || CLASSES_45[0];
+      }
+
+      function getFilteredClasses() {
+        const q = searchFilter.trim().toLowerCase();
+        return CLASSES_45.filter((c) => {
+          const okMod = modFilter === "ALL" || String(c.moduleNum) === modFilter;
+          const okUnit = unitFilter === "ALL" || c.unitCode === unitFilter;
+          const okSearch =
+            !q ||
+            c.code.toLowerCase().includes(q) ||
+            String(c.hourNum) === q ||
+            c.unitCode.toLowerCase().includes(q) ||
+            c.unitTitle.toLowerCase().includes(q) ||
+            c.sessionTitle.toLowerCase().includes(q) ||
+            c.co.toLowerCase().includes(q);
+          return okMod && okUnit && okSearch;
+        });
+      }
+
+      function renderHourSelector() {
+        const list = getFilteredClasses();
+        filterMatchCount.textContent = `Showing ${list.length} of 45 classes (H01–H45)`;
+        hourStrip.innerHTML = "";
+
+        if (list.length === 0) {
+          hourStrip.innerHTML = `<div style="grid-column:1/-1;text-align:center;font-size:12.5px;color:var(--muted);padding:8px;">No classes match the active filter.</div>`;
+          return;
+        }
+
+        list.forEach((c) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "hour-btn" + (c.hourNum === selectedHourNum ? " active" : "");
+          btn.textContent = c.code;
+          btn.title = `${c.code} (${c.unitCode}): ${c.sessionTitle}`;
+          btn.setAttribute("aria-selected", String(c.hourNum === selectedHourNum));
+          btn.addEventListener("click", function () {
+            selectClassHour(c.hourNum, false);
+          });
+          hourStrip.appendChild(btn);
+        });
+      }
+
+      function buildNotebookPrompt(cls) {
+        const extra = customDoubtInput.value.trim();
+        let taskLine = "";
+        if (activePromptPreset === "SIMPLE") {
+          taskLine = "Explain the core ideas in clear, plain language suited to a non-computer-science undergraduate student.";
+        } else if (activePromptPreset === "CASE") {
+          taskLine = "Provide two realistic Indian or Kerala examples illustrating how this topic applies in everyday academic, civic, or workplace life.";
+        } else if (activePromptPreset === "FLASHCARDS") {
+          taskLine = "Generate four concise study flashcards (Front concept / Back explanation) for quick revision.";
+        } else {
+          taskLine = "Create three self-test questions (with answers and brief explanations) to check my understanding of this class.";
+        }
+
+        const customPart = extra ? `\nStudent Question: ${extra}` : "";
+        return (
+          `CSC2FM106 (${cls.code}, Hour ${cls.hourNum}/45 • ${cls.unitCode}: ${cls.unitTitle} • ${cls.moduleLabel} • ${cls.co})\n` +
+          `Class Focus: ${cls.sessionTitle}\n` +
+          `Task: ${taskLine}${customPart}`
+        );
+      }
+
+      function renderGroundedStudyOutput(cls) {
+        if (!nlmGroundedOutput) return;
+        const q = customDoubtInput.value.trim();
+
+        if (activePromptPreset === "FLASHCARDS") {
+          const cards = cls.slides.map((s, idx) => ({
+            front: `Card ${idx + 1}: ${s.title}`,
+            back: s.points.join(" • ")
+          }));
+          nlmGroundedOutput.innerHTML =
+            `<div style="font-weight:800;color:var(--navy);margin-bottom:4px;">Interactive Flashcards (${cls.code} • ${cls.unitCode}) — Click any card to flip</div>` +
+            (q ? `<div style="font-size:12px;color:var(--teal);font-weight:700;margin-bottom:6px;">Focused on your question: "${q}"</div>` : "") +
+            `<div class="flashcard-grid">` +
+            cards
+              .map(
+                (fc, i) => `
+              <button type="button" class="flashcard-btn" data-fc="${i}" aria-pressed="false">
+                <div style="font-weight:800;font-size:12.5px;">${fc.front}</div>
+                <div class="fc-body" style="font-size:12px;color:var(--muted);margin-top:4px;">Tap to reveal key points</div>
+              </button>`
+              )
+              .join("") +
+            `</div>`;
+
+          nlmGroundedOutput.querySelectorAll(".flashcard-btn").forEach((b, i) => {
+            b.addEventListener("click", function () {
+              const flipped = b.classList.toggle("flipped");
+              b.setAttribute("aria-pressed", String(flipped));
+              const bodyEl = b.querySelector(".fc-body");
+              if (bodyEl) {
+                bodyEl.style.color = flipped ? "var(--navy)" : "var(--muted)";
+                bodyEl.textContent = flipped ? cards[i].back : "Tap to reveal key points";
+              }
+            });
+          });
+          return;
+        }
+
+        if (activePromptPreset === "QUIZ") {
+          nlmGroundedOutput.innerHTML =
+            `<div style="font-weight:800;color:var(--navy);margin-bottom:6px;">3 Self-Test Questions (${cls.code} • ${cls.unitCode} • ${cls.co})</div>` +
+            `<ol style="margin:0;padding-left:18px;">` +
+            `<li style="margin-bottom:6px;"><strong>Concept Check:</strong> How does <em>${cls.sessionTitle}</em> support ${cls.co}? <em>Answer:</em> ${cls.takeaways[0]}</li>` +
+            `<li style="margin-bottom:6px;"><strong>Practical Application:</strong> What safeguard should a student apply in ${cls.unitCode} (${cls.unitTitle})? <em>Answer:</em> ${cls.takeaways[1]}</li>` +
+            `<li><strong>Critical Reflection:</strong> ${q ? `Regarding "${q}", what ethical or safety check comes first?` : `Why is "${cls.takeaways[2]}" essential across FYUGP streams?`}</li>` +
+            `</ol>`;
+          return;
+        }
+
+        if (activePromptPreset === "CASE") {
+          nlmGroundedOutput.innerHTML =
+            `<div style="font-weight:800;color:var(--navy);margin-bottom:6px;">Indian Real-World Case Analysis (${cls.unitCode}: ${cls.unitTitle})</div>` +
+            `<p style="margin:0 0 6px;"><strong>Campus &amp; Civic Scenario:</strong> Apply <em>${cls.sessionTitle}</em> to a student group, digital transaction, or public service interaction in Kerala/India.</p>` +
+            `<p style="margin:0;"><strong>Recommended Action:</strong> ${q ? `For your question ("${q}"), ` : ""}${cls.takeaways[1]} Always verify official channels and informed consent.</p>`;
+          return;
+        }
+
+        nlmGroundedOutput.innerHTML =
+          `<div style="font-weight:800;color:var(--navy);margin-bottom:6px;">Grounded Study Explanation (${cls.code} • ${cls.unitCode} • ${cls.co})</div>` +
+          `<p style="margin:0 0 6px;">${cls.notes[1] || cls.notes[0]}</p>` +
+          `<p style="margin:0;color:var(--teal);font-weight:700;">${q ? `Your Question: "${q}" — ` : ""}Core Takeaway: ${cls.takeaways[0]}</p>`;
+      }
+
+      function renderNotebookPanel() {
+        const cls = getActiveClass();
+        nlmContextHeading.textContent = `NotebookLM Prompt & Study Assistant — ${cls.code} (${cls.unitCode}: ${cls.unitTitle})`;
+        nlmPromptTextarea.value = buildNotebookPrompt(cls);
+        renderGroundedStudyOutput(cls);
+      }
+
+      function renderSlideViewer() {
+        const cls = getActiveClass();
+        const slides = cls.slides;
+        if (currentSlideIdx < 0) currentSlideIdx = 0;
+        if (currentSlideIdx >= slides.length) currentSlideIdx = slides.length - 1;
+
+        const slide = slides[currentSlideIdx];
+        deckTitleText.textContent = `${cls.code} (${cls.unitCode}) • ${cls.sessionTitle}`;
+        slideNumBadge.textContent = `Slide ${currentSlideIdx + 1} / ${slides.length}`;
+        slideTagPill.textContent = slide.tag;
+        slideTitleH4.textContent = slide.title;
+        slideBulletsUl.innerHTML = slide.points.map((pt) => `<li>${pt}</li>`).join("");
+        slideSpeakerDiv.textContent = slide.speaker;
+
+        prevSlideBtn.disabled = currentSlideIdx === 0;
+        nextSlideBtn.disabled = currentSlideIdx === slides.length - 1;
+
+        slideDotsDiv.innerHTML = "";
+        slides.forEach((_, idx) => {
+          const dot = document.createElement("button");
+          dot.type = "button";
+          dot.className = "dot" + (idx === currentSlideIdx ? " active" : "");
+          dot.setAttribute("aria-label", `Go to slide ${idx + 1}`);
+          dot.addEventListener("click", function () {
+            currentSlideIdx = idx;
+            renderSlideViewer();
+          });
+          slideDotsDiv.appendChild(dot);
+        });
+      }
+
+      function renderUnifiedSingleClassView() {
+        const cls = getActiveClass();
+        metaHourPill.textContent = `Class ${cls.code} (Hour ${cls.hourNum} / 45)`;
+        metaModulePill.textContent = cls.moduleLabel;
+        metaUnitPill.textContent = `Unit ${cls.unitCode}`;
+        metaCoPill.textContent = cls.co;
+
+        classSessionTitle.textContent = cls.sessionTitle;
+        classSessionFocus.textContent = cls.sessionFocus;
+
+        classNotesBody.innerHTML = cls.notes.map((p) => `<p style="margin:0 0 10px;">${p}</p>`).join("");
+        classTakeawaysList.innerHTML = cls.takeaways.map((t) => `<li style="margin-bottom:6px;">${t}</li>`).join("");
+
+        prevClassBtn.disabled = cls.hourNum <= 1;
+        nextClassBtn.disabled = cls.hourNum >= 45;
+
+        renderSlideViewer();
+        renderNotebookPanel();
+      }
+
+      function selectClassHour(hourNum, scrollIntoView) {
+        const bounded = Math.max(1, Math.min(45, Number(hourNum) || 1));
+        selectedHourNum = bounded;
+        currentSlideIdx = 0;
+        const cls = getActiveClass();
+        classActionFeedback.textContent = `Active: ${cls.code} (${cls.unitCode})`;
+        renderHourSelector();
+        renderUnifiedSingleClassView();
+
+        if (scrollIntoView) {
+          const target = document.getElementById("classes");
+          if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+
+      document.querySelectorAll("[data-modfilter]").forEach((btn) => {
+        btn.addEventListener("click", function () {
+          modFilter = btn.getAttribute("data-modfilter");
+          document.querySelectorAll("[data-modfilter]").forEach((b) => b.classList.toggle("active", b === btn));
+          renderHourSelector();
+          const list = getFilteredClasses();
+          if (list.length > 0 && !list.some((c) => c.hourNum === selectedHourNum)) {
+            selectClassHour(list[0].hourNum, false);
+          }
+        });
+      });
+
+      unitFilterSelect.addEventListener("change", function () {
+        unitFilter = unitFilterSelect.value;
+        renderHourSelector();
+        const list = getFilteredClasses();
+        if (list.length > 0 && !list.some((c) => c.hourNum === selectedHourNum)) {
+          selectClassHour(list[0].hourNum, false);
+        }
+      });
+
+      classSearchInput.addEventListener("input", function () {
+        searchFilter = classSearchInput.value;
+        renderHourSelector();
+      });
+
+      prevClassBtn.addEventListener("click", function () {
+        if (selectedHourNum > 1) selectClassHour(selectedHourNum - 1, false);
+      });
+
+      nextClassBtn.addEventListener("click", function () {
+        if (selectedHourNum < 45) selectClassHour(selectedHourNum + 1, false);
+      });
+
+      prevSlideBtn.addEventListener("click", function () {
+        if (currentSlideIdx > 0) {
+          currentSlideIdx -= 1;
+          renderSlideViewer();
+        }
+      });
+
+      nextSlideBtn.addEventListener("click", function () {
+        const cls = getActiveClass();
+        if (currentSlideIdx < cls.slides.length - 1) {
+          currentSlideIdx += 1;
+          renderSlideViewer();
+        }
+      });
+
+      document.getElementById("jumpH12Btn").addEventListener("click", function () {
+        selectClassHour(12, true);
+      });
+
+      document.querySelectorAll(".jump-hour-btn").forEach((btn) => {
+        btn.addEventListener("click", function () {
+          selectClassHour(parseInt(btn.getAttribute("data-hour"), 10), true);
+        });
+      });
+
+      document.querySelectorAll("[data-preset]").forEach((btn) => {
+        btn.addEventListener("click", function () {
+          activePromptPreset = btn.getAttribute("data-preset");
+          document.querySelectorAll("[data-preset]").forEach((b) => b.classList.toggle("active", b === btn));
+          renderNotebookPanel();
+        });
+      });
+
+      customDoubtInput.addEventListener("input", renderNotebookPanel);
+
+      document.getElementById("askCustomDoubtBtn").addEventListener("click", function () {
+        renderNotebookPanel();
+        nlmFeedback.textContent = customDoubtInput.value.trim()
+          ? "Updated response & prompt for your question."
+          : "Enter a question first or use a preset above.";
+      });
+
+      document.getElementById("generateStudyResponseBtn").addEventListener("click", function () {
+        renderNotebookPanel();
+        nlmFeedback.textContent = "Study response & prompt refreshed.";
+      });
+
+      /* =====================================================================
+         6. PORTAL SEARCH MODAL ACROSS ALL 45 CLASSES, 12 UNITS, NOTES & SLIDES
+         ===================================================================== */
+      const searchModal = document.getElementById("searchModal");
+      const modalSearchInput = document.getElementById("modalSearchInput");
+      const modalSearchResults = document.getElementById("modalSearchResults");
+      const modalSearchStatus = document.getElementById("modalSearchStatus");
+
+      function runPortalSearch(queryText) {
+        const q = (queryText || "").trim().toLowerCase();
+        const matches = CLASSES_45.filter((c) => {
+          if (!q) return true;
+          const inNotes = c.notes.some((n) => n.toLowerCase().includes(q));
+          const inTakeaways = c.takeaways.some((t) => t.toLowerCase().includes(q));
+          const inSlides = c.slides.some(
+            (s) => s.title.toLowerCase().includes(q) || s.points.some((p) => p.toLowerCase().includes(q))
+          );
+          return (
+            c.code.toLowerCase().includes(q) ||
+            String(c.hourNum) === q ||
+            c.unitCode.toLowerCase().includes(q) ||
+            c.unitTitle.toLowerCase().includes(q) ||
+            c.sessionTitle.toLowerCase().includes(q) ||
+            c.co.toLowerCase().includes(q) ||
+            inNotes ||
+            inTakeaways ||
+            inSlides
+          );
+        });
+
+        modalSearchStatus.textContent = q
+          ? `Found ${matches.length} matching class session(s) for "${queryText.trim()}".`
+          : `Showing all ${matches.length} classes (H01–H45) across Units L01–L12.`;
+
+        if (matches.length === 0) {
+          modalSearchResults.innerHTML = `<div class="notice">No matching classes or units found. Try keywords like <strong>MFA</strong>, <strong>UPI</strong>, <strong>DPDP</strong>, <strong>L04</strong>, or <strong>H28</strong>.</div>`;
+          return;
+        }
+
+        modalSearchResults.innerHTML = matches
+          .slice(0, 24)
+          .map(
+            (c) => `
+          <div class="search-result-item">
+            <div>
+              <div style="font-weight:800;color:var(--navy);font-size:14px;">
+                <span class="pill pill-teal" style="margin-right:6px;">${c.code}</span>
+                <span class="pill pill-amber" style="margin-right:6px;">${c.unitCode}</span>
+                ${c.sessionTitle}
+              </div>
+              <div style="font-size:12px;color:var(--muted);margin-top:3px;">
+                ${c.moduleLabel} • ${c.co} • ${c.unitTitle}
+              </div>
+            </div>
+            <button type="button" class="btn btn-navy btn-sm modal-jump-class" data-hour="${c.hourNum}">
+              Open ${c.code}
+            </button>
+          </div>`
+          )
+          .join("");
+
+        modalSearchResults.querySelectorAll(".modal-jump-class").forEach((b) => {
+          b.addEventListener("click", function () {
+            const hr = parseInt(b.getAttribute("data-hour"), 10);
+            closeSearchModal();
+            selectClassHour(hr, true);
+          });
+        });
+      }
+
+      function openSearchModal(prefill) {
+        if (!searchModal) return;
+        searchModal.classList.remove("hidden");
+        if (typeof prefill === "string") modalSearchInput.value = prefill;
+        runPortalSearch(modalSearchInput.value);
+        setTimeout(() => modalSearchInput && modalSearchInput.focus(), 20);
+      }
+
+      function closeSearchModal() {
+        if (!searchModal) return;
+        searchModal.classList.add("hidden");
+      }
+
+      ["navSearchBtn", "mobileSearchBtn", "heroSearchBtn", "cardSearchBtn", "workspaceSearchBtn"].forEach((id) => {
+        const btn = document.getElementById(id);
+        if (btn) {
+          btn.addEventListener("click", function () {
+            openSearchModal(classSearchInput.value || "");
+          });
+        }
+      });
+
+      document.getElementById("inlineSearchBtn").addEventListener("click", function () {
+        searchFilter = classSearchInput.value;
+        renderHourSelector();
+        const list = getFilteredClasses();
+        if (list.length > 0) selectClassHour(list[0].hourNum, false);
+        openSearchModal(classSearchInput.value);
+      });
+
+      document.getElementById("runModalSearchBtn").addEventListener("click", function () {
+        runPortalSearch(modalSearchInput.value);
+      });
+
+      modalSearchInput.addEventListener("input", function () {
+        runPortalSearch(modalSearchInput.value);
+      });
+
+      document.getElementById("closeSearchModalBtn").addEventListener("click", closeSearchModal);
+
+      searchModal.addEventListener("click", function (ev) {
+        if (ev.target === searchModal) closeSearchModal();
+      });
+
+      document.addEventListener("keydown", function (ev) {
+        if (ev.key === "Escape" && !searchModal.classList.contains("hidden")) {
+          closeSearchModal();
+        }
+      });
+
+      /* =====================================================================
+         7. CLIPBOARD COPY, DOWNLOAD .TXT & WHATSAPP SHARE
+         ===================================================================== */
+      function copyText(text, done) {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          navigator.clipboard.writeText(text).then(
+            () => done(true),
+            () => execFallbackCopy(text, done)
+          );
+        } else {
+          execFallbackCopy(text, done);
+        }
+      }
+
+      function execFallbackCopy(text, done) {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          const ok = document.execCommand("copy");
+          document.body.removeChild(ta);
+          done(Boolean(ok));
+        } catch (err) {
+          done(false);
+        }
+      }
+
+      function formatClassNotes(cls) {
+        const out = [
+          `CSC2FM106 — Digital Empowerment through Ethical Standards`,
+          `Class: ${cls.code} (Hour ${cls.hourNum} of 45) | ${cls.moduleLabel} | Unit ${cls.unitCode} | ${cls.co}`,
+          `Topic: ${cls.sessionTitle}`,
+          `Unit: ${cls.unitTitle}`,
+          `Instructor: Dr. Jiju A. Mathew (JM MDC)`,
+          ``,
+          `LECTURE NOTES:`,
+          ...cls.notes,
+          ``,
+          `KEY TAKEAWAYS & DISCUSSION PROMPTS:`,
+          ...cls.takeaways.map((t) => `- ${t}`),
+          ``,
+          `SLIDE DECK:`
+        ];
+        cls.slides.forEach((s, i) => {
+          out.push(`Slide ${i + 1}: ${s.title}`);
+          s.points.forEach((p) => out.push(`  * ${p}`));
+          out.push(`  Speaker Notes: ${s.speaker}`);
+        });
+        return out.join("\n");
+      }
+
+      document.getElementById("copyClassNotesBtn").addEventListener("click", function () {
+        const cls = getActiveClass();
+        copyText(formatClassNotes(cls), (ok) => {
+          classActionFeedback.textContent = ok ? `Copied ${cls.code} notes & slides.` : "Copy blocked in browser.";
+        });
+      });
+
+      document.getElementById("downloadClassNotesBtn").addEventListener("click", function () {
+        try {
+          const cls = getActiveClass();
+          const blob = new Blob([formatClassNotes(cls)], { type: "text/plain;charset=utf-8" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = `CSC2FM106-${cls.code}-${cls.unitCode}.txt`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          classActionFeedback.textContent = `Downloaded CSC2FM106-${cls.code}-${cls.unitCode}.txt`;
+        } catch (err) {
+          classActionFeedback.textContent = "Download unavailable in this frame.";
+        }
+      });
+
+      document.getElementById("copyNlmPromptBtn").addEventListener("click", function () {
+        copyText(nlmPromptTextarea.value, (ok) => {
+          nlmFeedback.textContent = ok ? "NotebookLM prompt copied." : "Copy blocked in browser.";
+        });
+      });
+
+      document.getElementById("shareNlmWhatsappBtn").addEventListener("click", function () {
+        const msg = encodeURIComponent(nlmPromptTextarea.value);
+        window.open(`https://wa.me/?text=${msg}`, "_blank", "noopener,noreferrer");
+      });
+
+      /* =====================================================================
+         8. CYBER HYGIENE CHECKLIST, CONCEPT QUIZ & 10-MARK SEMINAR RUBRIC
+         ===================================================================== */
+      const hygieneBoxes = document.querySelectorAll(".hygiene-cb");
+      const hygieneLabel = document.getElementById("hygieneLabel");
+      const hygieneFill = document.getElementById("hygieneFill");
+
+      function updateHygiene() {
+        const total = hygieneBoxes.length;
+        const done = Array.from(hygieneBoxes).filter((b) => b.checked).length;
+        hygieneLabel.textContent = `${done} / ${total} Completed`;
+        hygieneFill.style.width = `${total ? Math.round((done / total) * 100) : 0}%`;
+      }
+
+      hygieneBoxes.forEach((b) => b.addEventListener("change", updateHygiene));
+
+      const quizBtns = document.querySelectorAll(".quiz-btn");
+      const quizFeedback = document.getElementById("quizFeedback");
+
+      quizBtns.forEach((btn) => {
+        btn.addEventListener("click", function () {
+          const choice = btn.getAttribute("data-q");
+          quizBtns.forEach((b) => b.classList.remove("correct", "wrong"));
+          if (choice === "B") {
+            btn.classList.add("correct");
+            quizFeedback.style.background = "var(--ok-soft)";
+            quizFeedback.style.color = "var(--ok)";
+            quizFeedback.textContent = "Correct! CC BY-NC 4.0 permits non-commercial academic use when proper attribution (title, creator/source, and license link) is provided.";
+          } else {
+            btn.classList.add("wrong");
+            quizFeedback.style.background = "var(--err-soft)";
+            quizFeedback.style.color = "var(--err)";
+            quizFeedback.textContent = "Not quite. Option B is required under CC BY-NC 4.0: give attribution (BY) for non-commercial academic use (NC).";
+          }
+        });
+      });
+
+      const rubConcept = document.getElementById("rubConcept");
+      const rubEthics = document.getElementById("rubEthics");
+      const rubClarity = document.getElementById("rubClarity");
+      const rubDelivery = document.getElementById("rubDelivery");
+      const resetRubricBtn = document.getElementById("resetRubricBtn");
+
+      function updateRubric() {
+        const c = parseFloat(rubConcept.value) || 0;
+        const e = parseFloat(rubEthics.value) || 0;
+        const cl = parseFloat(rubClarity.value) || 0;
+        const d = parseFloat(rubDelivery.value) || 0;
+        const tot = c + e + cl + d;
+
+        document.getElementById("rubConceptVal").textContent = `${c.toFixed(1)} / 3`;
+        document.getElementById("rubEthicsVal").textContent = `${e.toFixed(1)} / 3`;
+        document.getElementById("rubClarityVal").textContent = `${cl.toFixed(1)} / 2`;
+        document.getElementById("rubDeliveryVal").textContent = `${d.toFixed(1)} / 2`;
+        document.getElementById("rubricTotalVal").textContent = `${tot.toFixed(1)} / 10`;
+      }
+
+      [rubConcept, rubEthics, rubClarity, rubDelivery].forEach((el) => el.addEventListener("input", updateRubric));
+      resetRubricBtn.addEventListener("click", function () {
+        rubConcept.value = 2.5;
+        rubEthics.value = 2.5;
+        rubClarity.value = 2.0;
+        rubDelivery.value = 1.5;
+        updateRubric();
+      });
+
+      /* =====================================================================
+         9. DETERMINISTIC SECTION QR MATRICES & MOBILE NAVIGATION DRAWER
+         ===================================================================== */
+      function renderSectionQRs() {
+        const frames = document.querySelectorAll(".qr-frame[data-qr]");
+        const size = 21;
+        frames.forEach((frame) => {
+          const seedStr = frame.getAttribute("data-qr") || "#home";
+          let seed = 17;
+          for (let i = 0; i < seedStr.length; i++) {
+            seed = (seed * 31 + seedStr.charCodeAt(i)) >>> 0;
+          }
+
+          const rects = [];
+          const isFinder = (r, c) =>
+            (r < 7 && c < 7) || (r < 7 && c >= size - 7) || (r >= size - 7 && c < 7);
+
+          for (let r = 0; r < size; r++) {
+            for (let c = 0; c < size; c++) {
+              let dark = false;
+              if (isFinder(r, c)) {
+                const lr = r < 7 ? r : r - (size - 7);
+                const lc = c < 7 ? c : c - (size - 7);
+                const border = lr === 0 || lr === 6 || lc === 0 || lc === 6;
+                const center = lr >= 2 && lr <= 4 && lc >= 2 && lc <= 4;
+                dark = border || center;
+              } else {
+                const mix = (seed + r * 37 + c * 101 + ((r * c) % 7)) >>> 0;
+                dark = (mix % 3) === 0;
+              }
+              if (dark) {
+                rects.push(`<rect x="${c * 4}" y="${r * 4}" width="4" height="4" fill="#0f2744"/>`);
+              }
+            }
+          }
+
+          frame.innerHTML = `<svg viewBox="0 0 ${size * 4} ${size * 4}" width="100%" height="100%" shape-rendering="crispEdges"><rect width="${size * 4}" height="${size * 4}" fill="#ffffff"/>${rects.join("")}</svg>`;
+        });
+      }
+
+      const drawerBtn = document.getElementById("drawerBtn");
+      const mobileDrawer = document.getElementById("mobileDrawer");
+
+      drawerBtn.addEventListener("click", function () {
+        const open = mobileDrawer.classList.toggle("open");
+        drawerBtn.setAttribute("aria-expanded", String(open));
+      });
+
+      document.querySelectorAll(".drawer-item").forEach((a) => {
+        a.addEventListener("click", function () {
+          mobileDrawer.classList.remove("open");
+          drawerBtn.setAttribute("aria-expanded", "false");
+        });
+      });
+
+      // Initialize all interactive views
+      updateCieEstimator();
+      renderHourSelector();
+      renderUnifiedSingleClassView();
+      updateHygiene();
+      updateRubric();
+      renderSectionQRs();
+    })();
+  </script>
+</body>
+</html>
